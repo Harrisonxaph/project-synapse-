@@ -1,3 +1,4 @@
+import {contextStage,setupContext} from './context-ui.mjs'
 import {stage,setupStages} from './stages.mjs'
 import {hybrid} from './hybrid.mjs'
 import {embed} from './embeddings.mjs'
@@ -35,14 +36,17 @@ function update(){
   frames.push({code:'combined = keyword + vector',value:row.score,type:'float',note:'Add the two contributions. This number orders candidates only. It is not a probability.'})
   $('details').textContent=details.join('\n')
   inspect(frames)
-  stage(rows,q)
+  const pairs=stage(rows,q)
+  contextStage(q,pairs)
 }
 for(const id of ['docs','q','alpha','method','threshold','pick'])$(id).oninput=update
 $('reset').onclick=()=>{
+  $("budget").value=12;$("count").value=3;$("reverse").checked=false
   $("window").value="3";$("rerank").checked=true
   for(const id of ['docs','q','alpha','threshold'])$(id).value=$(id).defaultValue
   $('method').selectedIndex=$('pick').selectedIndex=0
   update()
 }
 setupStages(update)
+setupContext(update)
 update()
