@@ -1,0 +1,4 @@
+# Retrieval contract
+trace takes an ordered list of strings and a nonempty literal query. No trimming. JavaScript includes implements the Python substring test for well-formed Unicode. Python accepts the empty substring everywhere. Block it in the lab to avoid accidental all-results searches. Preserve duplicate positions, original order and spelling. Each snapshot records line, zero-based index, condition or null, variables, output and commentary. Excluded notes remain inspectable. No scores or semantic inference.
+
+For each new adapter record input/output IDs, source versions, technology, Python equivalent, operation, settings, loss, downstream effect and limits. Keep candidate, excluded and selected records separate. Similarity is neither truth nor automatically probability. More evidence can add noise. Neither ranking nor citations guarantee support.

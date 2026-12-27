@@ -1,0 +1,2 @@
+# Decisions
+Oracle, Newton and Cartographer use short interactive examples. Keep that format with an explicit browser execution label. Native modules avoid React, TypeScript and Vite build tooling for a small static case. Node and Python checks avoid Vitest and pytest dependencies. Revisit typed boundaries as adapters grow. Prefer IndexedDB over synchronous storage for collections. Pyodide would need an isolated worker, termination, memory safeguards, explicit package caching and network restrictions. Defer that download. No code submission is sent to a server.

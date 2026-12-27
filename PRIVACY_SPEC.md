@@ -1,0 +1,2 @@
+# Local ownership
+No analytics, external model requests or document transmission. The origin stores session JSON in localStorage and static files in Cache Storage. Neither is encrypted. Other users of a shared profile can see data. Quotas and eviction vary. Export before clearing. Erase local session replaces experiments and attempts with defaults. Clear site data to remove shell assets too. Treat backups as private and untrusted. Validate shape and render text nodes only. Never execute documents as instructions.

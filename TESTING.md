@@ -1,0 +1,4 @@
+# Reproduce
+Use Python 3.12, Node 22+ and Playwright for Python with Chromium on PATH. Run `python3 -m tests.reference_test`, start the README server then run `python3 tests/browser.py`. Use `python3 tests/browser.py webkit` with Playwright WebKit installed. The browser test writes screenshots of fictional fixtures.
+
+Check each boundary at 375, 390, 430, 768, 820, 1024 and 1440 CSS pixels. Compare program states and output, invalidation, keyboard activation, reduced motion, local persistence, export, reset and offline reload. Inspect images. Separately verify touch, zoom, landscape, VoiceOver and storage pressure on real devices before release.
