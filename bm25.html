@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · BM25</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="tfidf.html">TF-IDF</a></nav>
+<section><b>CASE 007　 /　 BM25</b><h1>When is another hit worth less?</h1>
+<p>A long match report has more chances to mention goal than a headline. BM25 limits the reward for repetition (saturation) and can adjust for a note’s length. Try b = 0 to remove the length adjustment, then raise b to 1.</p>
+<small>JavaScript calculations · Python equivalent · case-sensitive whitespace tokens</small></section>
+<div class="grid"><article><h2>Compare three methods</h2>
+<label>Query<input id="query" value="goal save" maxlength="80"></label>
+<label>One report per line<textarea id="docs" maxlength="800" rows="5">goal goal goal after a very long and close match
+goal save
+save
+corner kick</textarea></label>
+<label for="k">k₁ · saturation <output id="kv"></output><input id="k" type="range" min="0" max="3" step=".1" value="1.2"></label>
+<label for="b">b · length correction <output id="bv"></output><input id="b" type="range" min="0" max="1" step=".05" value=".75"></label>
+<button id="reset">Reset example</button>
+<p>k₁ = 0 gives the same reward for any positive count of a term. Higher values let repeats matter more. Only BM25 changes with these controls.</p>
+<div id="lists" role="status"></div>
+<p>Each distinct query word votes once. Count sums occurrences. TF-IDF sums the selected Case 006 weights. BM25 sums its own contributions. Compare positions across methods. The scores have different scales. Ties keep input order. Zero scores are excluded.</p></article>
+<article><h2>Follow one contribution</h2>
+<label>Report<select id="doc"></select></label><label>Word<select id="term"></select></label>
+<pre id="math"></pre><div id="player"></div></article></div>
+<section><h2>Engineer a failure</h2><p>Append harmless words to the most relevant report until its position changes. Explain how the average also changes. Implement the calculation in bm25.py from memory. A short note can still be misleading.</p></section></main>
+<script type="module" src="bm25-ui.mjs"></script></body></html>

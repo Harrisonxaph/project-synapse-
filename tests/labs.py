@@ -137,3 +137,15 @@ with sync_playwright() as pw:
         loc('#reset').click()
 
     inspect_lab('tfidf',tfidf)
+
+    def bm25():
+        expect(loc('#lists ol').first.locator('li').first).to_contain_text('Report 1')
+        expect(loc('#lists ol').last.locator('li').first).to_contain_text('Report 2')
+        loc('#k').fill('0')
+        expect(loc('#math')).to_contain_text('goal → 0.69315')
+        loc('#docs').fill('')
+        expect(loc('#math')).to_contain_text('Add query')
+        loc('#reset').click()
+        loc('#advance').click()
+
+    inspect_lab('bm25',bm25)
