@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Evaluation</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a></nav>
+<section><b>CASE 015　 /　 EVALUATION</b><h1>Did we find the right evidence?</h1>
+<p>Imagine three result slots and two relevant notes. Only the second slot is relevant. Precision asks how many slots helped (1/3). Recall asks how much of the relevant collection we found (1/2). A hit means at least one success. Reciprocal rank rewards finding the first hit early (1/2).</p>
+<small>Local retrieval benchmark · binary relevance · no generated answers</small>
+<div class="controls"><label>Top K<select id="k"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+<label>Method<select id="method"><option value=".5">Hybrid 50/50</option><option value="1">Keyword</option><option value="0">LSA cosine</option></select></label>
+<button id="hold">Freeze and reveal held-out results</button></div>
+<p id="split"></p><p>Choose settings on development questions. Keep held-out questions for a final check. After revealing them, further tuning would need fresh unseen questions. Reload starts a new visit, but cannot make seen questions unseen.</p></section>
+<div class="grid"><article><h2>Collection</h2><ol id="docs"></ol>
+<h2>Inspect a question</h2><label>Question<select id="question"></select></label>
+<pre id="detail"></pre><p>Labels are human judgments for this tiny collection. Missing slots count as misses. Only the first K ranks count, including for reciprocal rank.</p>
+<h2>Split averages</h2><pre id="totals" role="status"></pre>
+<p>Hit rate averages binary hits. Mean reciprocal rank (MRR) averages the reciprocal ranks, counting a miss as zero. Time covers retrieval only and varies by run. The payload size excludes JavaScript objects, model and browser overhead.</p></article>
+<article><h2>Reward useful results near the top</h2>
+<p>Discounted cumulative gain (DCG) adds credit for every relevant result. At rank r the credit is 1 / log₂(r + 1). The base-two log asks what power of 2 makes its input. Rank 1 gets 1. Rank 3 gets 1/2 because 2² = 4.</p>
+<p>Normalised DCG divides this sum by the ideal sum, putting all relevant notes first up to K. A perfect ordering scores 1. An empty result scores zero for these questions, which all have relevant sources.</p>
+<div id="player"></div></article></div>
+<section><h2>Audit generation separately</h2><p>Practice claim · “Indie won a tournament” citing note 1. The note mentions fetch but says nothing about a win. That is unsupported even when the retrieved source is relevant. Break an answer into claims, check every cited passage, and label each claim supported, contradicted or missing. Count unsupported claims separately from retrieval errors.</p>
+<p>Write your own precision function and test it on an empty result list. Explain what raising K can do to noise and recall.</p></section></main>
+<script type="module" src="evaluation-ui.mjs"></script></body></html>
