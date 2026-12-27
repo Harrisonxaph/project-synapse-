@@ -8,3 +8,6 @@ Reviewed the transformation order, loss of original spacing, token equality and 
 
 ## M3
 Reviewed frequency counts, sorting stability, no-match exclusion, empty inputs, dictionary isolation and Counter parity. Fixed playback highlighting by separating source lines from repeated events. Chromium verified all eleven trace positions for note 2 offline at seven widths. Inspected desktop and phone. Five ranking comparisons, earlier reference checks and browser journeys passed. This is a single literal term baseline. No quality inference follows from repetition.
+
+## M4
+Verified pathlib and JSON reference, quoted CSV including embedded newlines, rejection of unsupported or oversized input, and backup ID uniqueness. Chromium passed all seven offline widths for paste, reload, TXT, CSV, JSON, malformed batch rejection, inert script text, deletion and backup recovery. Reviewed rendered layouts, storage boundaries, metadata and beginner explanations. Browser eviction and physical hardware still pending. CSV header validation tightened. Corrected parent-column bookkeeping across the stack.
