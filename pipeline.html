@@ -11,8 +11,8 @@ puppy
 lunar probe
 dog tennis ball</textarea></label>
 <label>Combination<select id="method"><option value="weighted">Weighted scores</option><option value="rrf">Reciprocal rank fusion</option></select></label>
-<label>Keyword weight <output id="weight"></output><input id="alpha" type="range" min="0" max="1" step=".05" value=".5"></label>
-<label>Minimum cosine, exclusive <output id="minimum"></output><input id="threshold" type="range" min="0" max="1" step=".05" value=".05"></label>
+<label for="alpha">Keyword weight <output id="weight"></output><input id="alpha" type="range" min="0" max="1" step=".05" value=".5"></label>
+<label for="threshold">Minimum cosine, exclusive <output id="minimum"></output><input id="threshold" type="range" min="0" max="1" step=".05" value=".05"></label>
 <button id="reset">Reset example</button><pre id="trace"></pre>
 <p>Both methods lowercase and split on whitespace. BM25 uses k₁ = 1.2 and b = 0.75. Cosine ignores unknown tokens. A threshold can remove genuine evidence. No positive candidates means no ranking.</p></article>
 <article><h2>Rank movement</h2><div id="ranking" class="readout" role="status"></div>
@@ -31,7 +31,7 @@ dog tennis ball</textarea></label>
 <p>This second pass uses a phrase rule, not a neural cross-encoder. A phrase may occur inside a denial. Inspect the original before accepting it. Write a Python loop over possible slice starts and compare with rerank.py.</p></details></section>
 <section><b>CASE 013　 /　 CONTEXT</b><h2>Pack evidence into a limited space</h2>
 <p>A model has room for a limited number of tokens called its context window. Reserve space for instructions, your question and the answer too. Here we count only whitespace-separated evidence units. Actual model tokens and message overhead differ.</p>
-<div class="controls"><label>Evidence budget <output id="budgetLabel"></output><input id="budget" type="range" min="0" max="80" value="12"></label>
+<div class="controls"><label for="budget">Evidence budget <output id="budgetLabel"></output><input id="budget" type="range" min="0" max="80" value="12"></label>
 <label>Passage limit<select id="count"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
 <label class="toggle"><input id="reverse" type="checkbox">Reverse shortlist</label></div>
 <p id="usage" role="status" class="readout"></p>
