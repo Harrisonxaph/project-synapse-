@@ -210,6 +210,15 @@ with sync_playwright() as pw:
     inspect_lab('database',database)
 
     def pipeline():
+        loc('#docs').fill('Indie lives in Leeds\nIndie lives in York')
+        loc('#q').fill('Indie lives')
+        expect(loc('#sources')).to_contain_text('Leeds')
+        expect(loc('#sources')).to_contain_text('York')
+        expect(loc('#send')).to_be_disabled()
+        loc('#q').fill('')
+        expect(loc('#sources')).to_be_empty()
+        expect(loc('#reply')).to_be_empty()
+        loc('#reset').click()
         loc('#budget').fill('0')
         expect(loc('#usage')).to_contain_text('budget exhausted')
         loc('#budget').fill('1')
