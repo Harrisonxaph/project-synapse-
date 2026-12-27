@@ -15,3 +15,4 @@ Case 004 opens Library. Save a note, inspect its ID, then download a library bac
 Case 005 compares chunk boundaries. Select a short library source or the mission log. Set overlap to 1 to recover ion engine.
 Case 006 opens TF-IDF. Change one note and inspect the weight for moon. The recorded reference is only comparable with the original three notes.
 Case 007 compares BM25 with counts and summed TF-IDF. Change b to isolate the effect of length.
+Case 008 plots two rover coordinates directly. Compare cosine and distance, then try a zero vector.

@@ -1,3 +1,4 @@
+import sys
 import shutil
 from playwright.sync_api import sync_playwright,expect
 
@@ -14,6 +15,7 @@ with sync_playwright() as pw:
     page.context.set_offline(True)
 
     def inspect_lab(name, check):
+        if sys.argv[1:] and name not in sys.argv[1:]: return
         for width in [375,390,430,768,820,1024,1440]:
             page.set_viewport_size(dict(width=width,height=900))
             page.goto('http://127.0.0.1:8050/'+name+'.html')
@@ -149,3 +151,19 @@ with sync_playwright() as pw:
         loc('#advance').click()
 
     inspect_lab('bm25',bm25)
+
+    def vectors():
+        expect(loc('#results li').first).to_contain_text('[6,8]')
+        loc('#metric').select_option('distance')
+        expect(loc('#results li').first).to_contain_text('[3,3]')
+        loc('#k').select_option('1')
+        expect(loc('.hit')).to_have_count(1)
+        loc('#x').fill('0')
+        loc('#y').fill('0')
+        loc('#metric').select_option('cosine')
+        expect(loc('#results')).to_contain_text('No direction')
+        loc('#x').fill('3')
+        loc('#y').fill('4')
+        loc('#candidate').select_option(index=1)
+
+    inspect_lab('vectors',vectors)
