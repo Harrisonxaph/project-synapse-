@@ -19,4 +19,14 @@ dog tennis ball</textarea></label>
 <label>Inspect passage<select id="pick"></select></label><pre id="details"></pre>
 <p>Each row shows keyword rank, vector rank and final rank. Missing votes contribute zero. Equal positive scores all scale to one when tied at the maximum. Ties keep source order. Reciprocal rank fusion (RRF) adds 1 / (60 + rank) from each list. It ignores score gaps and uses no slider weight.</p></article></div>
 <section><h2>Calculate one vote</h2><div id="player"></div><p>Change only the keyword weight. Explain which passage moved and why. Implement the combination on two rankings of football players. What happens when just one judge has any results?</p></section>
+<section><b>CASE 012　 /　 RERANKING</b><h2>Give exact phrases a second look</h2>
+<p>A first search gets a shortlist. A second pass compares each shortlisted passage with the whole query. This transparent rule moves contiguous token matches first and preserves the prior order within each group.</p>
+<label>Candidate window<select id="window"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
+<label class="toggle"><input type="checkbox" id="rerank" checked>Prefer the full phrase</label>
+<pre id="moves"></pre><p id="cost"></p><p id="omitted" class="readout"></p>
+<p>Try “ball puppy” followed by “puppy ball” as your only two passages with the query “puppy ball”. Both get the same word counts. Switch between windows of one and two. The second pass cannot recover a candidate that never enters the window.</p>
+<div id="pair-player"></div>
+<details><summary>Bi-encoder or cross-encoder?</summary>
+<p>A bi-encoder encodes the query and passage separately, so passage vectors can be saved. Our LSA stage uses that separate-vector pattern. A neural cross-encoder reads a pair together and returns a learned score. It can use word interactions but needs a fresh inference for each pair. A larger window can recover more candidates at greater cost.</p>
+<p>This second pass uses a phrase rule, not a neural cross-encoder. A phrase may occur inside a denial. Inspect the original before accepting it. Write a Python loop over possible slice starts and compare with rerank.py.</p></details></section>
 <div id="stages"></div></main><script type="module" src="pipeline.mjs"></script></body></html>

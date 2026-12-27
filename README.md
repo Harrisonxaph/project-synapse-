@@ -19,3 +19,4 @@ Case 008 plots two rover coordinates directly. Compare cosine and distance, then
 Case 009 uses a locally fitted LSA encoder. Run python3 embeddings.py to regenerate model.mjs with scikit-learn 1.8.0. Rebuild all dependent indexes when changing model revisions.
 Case 010 builds a saved document-level index. Add sources first. Index construction is cancelable until commit. Each library write invalidates the index.
 Case 11 · Pipeline. Positive scores scale by the per-list maximum. RRF uses rank offset 60. Ties use source order. Verified 24 cases against Python.
+Case 12 · Reranking. A bounded phrase-first rule uses complete whitespace tokens. Compare before and after positions and pair count. No neural reranker runs.

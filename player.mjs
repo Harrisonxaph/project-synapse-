@@ -6,6 +6,12 @@ export function player(host){
     <select id="rate" aria-label="Speed"><option value="2000">0.5×</option><option selected value="1000">1×</option><option value="500">2×</option></select></div>
     <div class="readout" role="status" id="values"></div><p id="explain"></p>
     <details><summary>History</summary><pre id="log"></pre></details>`
+  const nodes={}
+  for(const element of host.querySelectorAll('[id]')){
+    nodes[element.id]=element
+    if(host.id!=='player')element.id=host.id+'-'+element.id
+  }
+  const $=id=>nodes[id]
   let frames=[],i=0,timer
   function stop(){
     clearInterval(timer)

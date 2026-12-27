@@ -15,5 +15,6 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 09 | M9 | synapse/m09-embeddings | synapse/m08-vectors | #9 | https://github.com/Harrisonxaph/project-synapse-/pull/9 | 7a62735dc1cf1393ca7f5ffead6c96a3768ba34c | Implemented | Python, Node, Chromium | Verified learned projections | WebKit and physical devices pending |
 | 10 | M10 | synapse/m10-index | synapse/m09-embeddings | #10 | https://github.com/Harrisonxaph/project-synapse-/pull/10 | 16282660080fdb54e4afd751b278ea1bad635723 | Implemented | Python, Node, Chromium | Verified cancellation and cross-tab deletion | WebKit and physical devices pending |
 | 11 | M11 | synapse/m11-hybrid | synapse/m10-index | #11 | https://github.com/Harrisonxaph/project-synapse-/pull/11 | fb9edc07509834035c8a7477e69269e4ce15e2b5 | Implemented | Python, Node, Chromium | Verified 24 fusion cases | WebKit and physical devices pending |
+| 12 | M12 | synapse/m12-reranking | synapse/m11-hybrid | — | — | — | Implemented | Tested | Reviewed | — |
 
-M12 through M17 depend on their verified predecessors.
+M13 through M17 depend on their verified predecessors.

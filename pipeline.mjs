@@ -1,3 +1,4 @@
+import {stage,setupStages} from './stages.mjs'
 import {hybrid} from './hybrid.mjs'
 import {embed} from './embeddings.mjs'
 import {player,$} from './player.mjs'
@@ -34,11 +35,14 @@ function update(){
   frames.push({code:'combined = keyword + vector',value:row.score,type:'float',note:'Add the two contributions. This number orders candidates only. It is not a probability.'})
   $('details').textContent=details.join('\n')
   inspect(frames)
+  stage(rows,q)
 }
 for(const id of ['docs','q','alpha','method','threshold','pick'])$(id).oninput=update
 $('reset').onclick=()=>{
+  $("window").value="3";$("rerank").checked=true
   for(const id of ['docs','q','alpha','threshold'])$(id).value=$(id).defaultValue
   $('method').selectedIndex=$('pick').selectedIndex=0
   update()
 }
+setupStages(update)
 update()
