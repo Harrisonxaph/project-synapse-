@@ -1,5 +1,7 @@
-# Resume
+# Review handoff
 
-Last implemented boundary synapse/m16-personal at verified implementation SHA d0f3f4f124fccddd961d491687773043bbcb954e. Remote PR https://github.com/Harrisonxaph/project-synapse-/pull/16. See STACK.md for merge order and all PRs. SHAs identify tested implementation commits before the bookkeeping commit. Use git rev-parse HEAD for the tip including records.
+M0–M17 implemented. Current branch `synapse/m17-capstone`. Verified application SHA `f290d0e30fc1dc0109bba64749109cda0bc56a66`. The follow-up commit changes only review records. Use `git rev-parse HEAD` for the tip including the records.
 
-Next verify ancestry and complete independent project and final qualification. Remaining milestones through M17 and final qualification outstanding. WebKit, screen readers and physical devices unverified. See PROGRESS.md.
+The [17-PR stack](STACK.md) is open for human review. See [final report](FINAL_REPORT.md) for screenshots, test results and limitations. No further milestone is scheduled. No automatic merging, base changes, background process for development or public deployment is configured.
+
+Next step is review #1 against main and exercise Case 001. Then inspect the dependent diffs in order and run the combined application. Before release validate physical devices, assistive technology, storage eviction and optional inference with a trusted local server. Retarget only after the preceding PR is merged and base changes are authorised.
