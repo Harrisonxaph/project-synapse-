@@ -13,3 +13,4 @@ Case 003 uses Ranking. Follow the second note through both robot updates and com
 
 Case 004 opens Library. Save a note, inspect its ID, then download a library backup. See the import examples for notes.json and run python3 files.py from the same folder as that example. The browser uses IndexedDB independently of Python.
 Case 005 compares chunk boundaries. Select a short library source or the mission log. Set overlap to 1 to recover ion engine.
+Case 006 opens TF-IDF. Change one note and inspect the weight for moon. The recorded reference is only comparable with the original three notes.

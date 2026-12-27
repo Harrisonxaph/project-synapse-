@@ -6,3 +6,4 @@ Run python3 -m tests.normal_test and python3 tests/labs.py with the same server 
 M3 adds python3 -m tests.rank_test and the ranking journey in tests/labs.py.
 M4 adds python3 -m tests.library_test and offline import, deletion, persistence and recovery in tests/labs.py.
 Run python3 -m tests.chunks_test and tests/labs.py for Case 005.
+M6 requires scikit-learn 1.8.0 for regeneration with python3 tfidf.py and comparison via python3 -m tests.tfidf_test. The browser has no such dependency.

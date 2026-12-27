@@ -15,3 +15,7 @@ Verified pathlib and JSON reference, quoted CSV including embedded newlines, rej
 ## M5
 Python regular-expression reference compared 60 combinations of strategies, spans and strides, including non-BMP characters, blanks, CRLF and overlap. Review checked excluded end positions, duplicate coverage and heuristic boundaries. Chunk IDs bind source, version, strategy, parameters and code-point range. Interactive lesson capped at 5,000 characters. No model tokenizer.
 Chromium passed seven offline viewport journeys including invalid strides, recovery, sentence and paragraph counts. Reviewed both rendered layouts.
+
+## M6
+Compared ordinary Python and browser vectors with scikit-learn 1.8.0 on three corpora, including repeated, universal and Unicode tokens and an empty note. Reviewed raw counts, smoothing, vocabulary order, logarithms and rounding. Documented the configured tokenizer and absence of vector normalisation. Reference is fixed to the original corpus. No claim of semantic representation.
+Seven Chromium offline widths and previous regressions passed. Inspected desktop and phone images.
