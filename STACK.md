@@ -17,6 +17,6 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 11 | M11 | synapse/m11-hybrid | synapse/m10-index | #11 | https://github.com/Harrisonxaph/project-synapse-/pull/11 | fb9edc07509834035c8a7477e69269e4ce15e2b5 | Implemented | Python, Node, Chromium | Verified 24 fusion cases | WebKit and physical devices pending |
 | 12 | M12 | synapse/m12-reranking | synapse/m11-hybrid | #12 | https://github.com/Harrisonxaph/project-synapse-/pull/12 | f8d10756b65da2381e8af985d7829bac43865112 | Implemented | Python, Node, Chromium | Tested shortlist omissions and rank changes | WebKit and physical devices pending |
 | 13 | M13 | synapse/m13-context | synapse/m12-reranking | #13 | https://github.com/Harrisonxaph/project-synapse-/pull/13 | b1b71e41bfc93b121a9376aef71ff36641879c4a | Implemented | Python, Node, Chromium | Verified context budgets and provenance | WebKit and physical devices pending |
-| 14 | M14 | synapse/m14-rag | synapse/m13-context | — | — | — | Implemented | Tested | Reviewed | — |
+| 14 | M14 | synapse/m14-rag | synapse/m13-context | #14 | https://github.com/Harrisonxaph/project-synapse-/pull/14 | 98251efa0140b7d84ff2ef0f2ab6e0f8ceef1fb8 | Implemented | Python, Node, Chromium | Checked loopback fixtures only | WebKit and physical devices pending |
 
 M15 through M17 depend on their verified predecessors.
