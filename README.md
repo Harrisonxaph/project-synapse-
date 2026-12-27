@@ -1,1 +1,9 @@
-# project-synapse-
+# Synapse · Interactive AI Knowledge and Retrieval Laboratory
+
+AI Engineering Academy · Build 09 · Catalogue 06
+
+Run `python3 -m http.server 8050 --bind 127.0.0.1` in this folder. Open http://127.0.0.1:8050/ and wait for Offline cache ready. Use HTTPS for service workers away from localhost. No build, account or downloads required by the app.
+
+Read Start here, then press Next four times. Look for the first True test. Step through the Moon note and check why print is skipped. Try lowercase indie, then reset. Expand the experiment copies for ten notes. Finish with an independent workshop attempt. Run `python3 reference.py` for the original Python comparison.
+
+[Desktop](evidence/1440.jpg) · [Phone](evidence/390.jpg) · [Tests](TESTING.md) · [Roadmap](ROADMAP.md) · [Stack](STACK.md)

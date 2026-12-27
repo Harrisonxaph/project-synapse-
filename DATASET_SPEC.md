@@ -1,0 +1,2 @@
+# Data
+sample is an immutable fictional collection of ten single-line notes. First three are the lesson. Index identifies a slot within an experiment only. Empty strings and duplicates are valid. Edits change copies. Limit each field to 300 UTF-16 units and queries to 100. Later imports require persistent IDs, version, location, transformation log and chunk offsets into immutable originals. Never use a changing rank as identity.

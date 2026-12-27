@@ -1,0 +1,2 @@
+# Python
+Start with 3–10 lines. Explain names, literals, punctuation, structure and execution order before asking for code. Contrast selecting an item with testing membership. Show before and after values and why a skipped line has no effect. Teach parameters and returned values separately from printing when functions arrive. Compare against actual local Python and reserve free-form marking for execution or human review.
