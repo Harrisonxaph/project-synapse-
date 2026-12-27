@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Vector index</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="library.html">Edit library</a></nav>
+<section><b>CASE 010　 /　 VECTOR INDEX</b><h1>Save the work of encoding</h1>
+<p>Like a catalogue pointing to books, an index pairs each document ID with a vector. Save it once. Compare a new query with each eligible vector without reading every word again. Equal scores keep source order.</p>
+<small>IndexedDB · local worker · exact cosine scan with the Academy LSA model</small></section>
+<div class="grid"><article><h2>Construct the index</h2>
+<p>Add “indie labrador” and “lunar probe” in Library. Return here, build, then reload. Every library change removes the stored index in the same transaction. Rebuild to include the new collection.</p>
+<button id="build" class="primary">Build index</button><button id="cancel" disabled>Cancel</button>
+<p id="notice" role="status"></p><pre id="storage"></pre>
+<label>Query<input id="query" value="puppy" maxlength="100"></label>
+<label>Source format<select id="format"><option value="all">All</option><option>paste</option><option>txt</option><option>json</option><option>csv</option></select></label>
+<ol id="results" class="readout"></ol>
+<p id="reason"></p></article>
+<article><h2>Find the nearest</h2><p>Practice with two unit vectors (length one). For these vectors the dot product equals cosine. In stored searches we divide by both lengths. Unknown words can lead to zero vectors, which we exclude.</p>
+<div id="player"></div>
+<details><summary>Why use a specialist index?</summary>
+<p>An exhaustive search visits every eligible vector. Doubling the count roughly doubles that work at fixed dimension. An approximate index can group nearby points and visit just some groups. That can miss the best result. Compare recall and latency with the exact baseline.</p>
+<pre>import faiss
+index = faiss.IndexFlatIP(5)
+index.add(rows)
+scores, positions = index.search(queries, 2)</pre>
+<p>This optional Python example imports FAISS. Create an exact inner-product index for five columns. Add a contiguous float32 matrix of nonzero rows normalised to unit length. Search with similarly normalised query rows for two neighbours. The comma unpacks scores and row positions. Keep a separate list mapping positions to durable IDs and check for missing positions (-1). This example is illustrative. FAISS is not installed by Synapse.</p></details>
+<p>Try changing one note by deleting it and importing a replacement. Predict which ID will disappear and explain why a failed rebuild must never publish half an index.</p></article></div>
+</main><script type="module" src="database-ui.mjs"></script></body></html>
