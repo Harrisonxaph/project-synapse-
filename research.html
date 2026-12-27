@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Personal research</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="library.html">Manage library</a><a href="database.html">Document index</a></nav>
+<section><b>CASE 016　 /　 PERSONAL RESEARCH</b><h1>Search your own evidence</h1>
+<p>Choose sources from your device. Search builds a temporary passage index in a local worker. The separate saved vector index covers whole notes. Start with keyword retrieval for names and specialist terms outside the classroom model.</p>
+<small>Local passages · BM25 and optional Academy LSA · no automatic network calls</small></section>
+<div class="grid"><article><h2>Collection</h2>
+<label>Saved selection<select id="collection"></select></label>
+<details><summary>Select documents</summary><div id="choices"></div><label>Collection name<input id="name" maxlength="60"></label><button id="save">Save selection</button></details>
+<label>Query<input type="search" id="q" maxlength="120"></label>
+<label>Retrieval<select id="weight"><option value="1">Keyword</option><option value=".5">Hybrid</option><option value="0">LSA</option></select></label>
+<details open><summary>Passage settings</summary>
+<label>Unit<select id="mode"><option value="word">Word</option><option value="sentence">Sentence</option><option value="paragraph">Paragraph</option></select></label>
+<div class="controls"><label>Size<input id="size" type="number" min="1" max="50" value="30"></label>
+<label>Overlap<input id="overlap" type="number" min="0" max="49" value="3"></label></div>
+<label>Top K<input id="k" type="number" min="1" max="20" value="5"></label>
+<label>Evidence budget in words<input id="budget" type="number" min="1" max="2000" value="160"></label>
+<label class="toggle"><input type="checkbox" id="prefer">Rerank by phrase</label></details>
+<button id="run" class="primary">Search locally</button><button id="cancel" disabled>Cancel</button>
+<p id="notice" role="status"></p>
+<details><summary>Recent searches</summary><p>Last 20 configurations on this device. Selecting one restores the settings. Library writes clear history and selections to invalidate old references.</p><div id="past"></div><button id="clear">Clear research history and selections</button></details></article>
+<article><h2>Retrieved passages</h2><div id="results" class="readout"></div>
+<details><summary>Exact messages and exclusions</summary><pre id="prompt"></pre></details>
+<label>Research summary in your own words<textarea id="summary" rows="5"></textarea></label>
+<button id="download" disabled>Export summary and evidence</button><p>Exports contain private query text, settings, sources, offsets and any model response shown. Treat them as sensitive.</p></article></div>
+<section id="rag"><b>OPTIONAL　 /　 RAG WORKSPACE</b><h2>What can the evidence support?</h2>
+<p>Retrieval chooses text. Generation predicts a sequence of tokens using a language model and the supplied messages. Combining them is retrieval-augmented generation, or RAG. A fluent completion can still invent details.</p>
+<h2>Selected evidence</h2><pre id="sources"></pre>
+<details><summary>Optional local generation</summary>
+<p>Use a trusted OpenAI-compatible chat server such as llama.cpp on this device. Confirm it runs locally, has no tools or forwarding enabled and accepts this origin. On a phone, loopback points to the phone. The browser may block cross-origin access. Only Send transmits the shown messages to the specified local port. No service is required to inspect evidence.</p>
+<label>Local model name<input id="model" maxlength="100"></label>
+<label>Loopback port<input type="number" id="port" min="1" max="65535" value="8080"></label>
+<button id="send" disabled>Send to local model</button><button id="stop" disabled>Cancel</button>
+<p>Requests ask for a JSON answer and a list of source IDs. Stop waiting after 45 seconds. Cancelling a browser request may leave the server working.</p></details>
+<p role="status" id="status"></p><pre id="reply"></pre>
+<details><summary>Python citation check</summary>
+<pre>known = ["P1", "P2"]
+cited = ["P2", "P9"]
+for label in cited:
+    if label not in known:
+        print(label)</pre>
+<p>List the supplied labels, then the labels claimed in a practice response. Visit each claim. The words not in test absence, so only P9 prints. Try writing a second check for a missing citation list. Even a valid P2 can contradict the answer.</p></details></section>
+</main><script type="module" src="research-ui.mjs"></script></body></html>

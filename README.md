@@ -23,3 +23,5 @@ Case 12 · Reranking. A bounded phrase-first rule uses complete whitespace token
 Case 13 · Context. Inspect exact JSON messages and exclusion reasons. Ten reference comparisons covered deduplication and truncation. The budget counts whitespace units in evidence only.
 Case 14 · RAG workspace. Optional loopback adapter requires explicit confirmation and structured JSON. Fixture checks cover invalid responses, HTTP failure, abort and missing IDs. No live model installed.
 Case 15 · Evaluation. Twelve metric comparisons covered misses and partial rankings. Fixed binary labels and three questions per split illustrate evaluation, not general model quality. Memory counts payload only.
+See INTEGRATION.md for storage, research exports, local inference and the read-only Bley compatibility assessment.
+Case 16 · Personal research. Use a worker for bounded retrieval. Library changes invalidate saved selections and history as well as indexes. Verified history restore, private export and live deletion. See INTEGRATION.md.
