@@ -167,3 +167,15 @@ with sync_playwright() as pw:
         loc('#candidate').select_option(index=1)
 
     inspect_lab('vectors',vectors)
+
+    def embeddings():
+        expect(loc('#keyword')).to_contain_text('No literal')
+        expect(loc('#results li').first).to_contain_text('Note 1')
+        loc('#query').fill('xyzzy')
+        expect(loc('#results')).to_contain_text('No comparison')
+        loc('#query').fill('lunar')
+        expect(loc('#results li').first).to_contain_text('Note 2')
+        loc('#reset').click()
+        loc('#advance').click()
+
+    inspect_lab('embeddings',embeddings)

@@ -25,3 +25,5 @@ Reviewed the positive IDF variant, saturation limits and length effects. Indepen
 Seven Chromium offline widths and previous regressions passed. Inspected desktop and phone images.
 ## M8
 Compared direct two-dimensional calculations and a three-dimensional fixture against Python and NumPy. Zero direction excluded and unequal dimensions rejected. Reviewed same-scale SVG axes, direction versus distance, and keyboard-operable native controls. All reference tests, M1 and M8 Chromium journeys passed at seven widths. Inspected phone and desktop images. Routes are manual examples.
+## M9
+Fitted CountVectorizer and five-component TruncatedSVD on 22 authored toy documents. Exported term rows and revision. JavaScript sums known rows after lowercasing and whitespace splitting. Six comparisons with Python, mismatch rejection, previous reference checks and M1/M9 Chromium journeys passed. Inspected both layouts. Model cannot handle general vocabulary, negation or word order. Training examples deliberately connect the demo terms. No external weights.
