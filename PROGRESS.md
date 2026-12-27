@@ -19,3 +19,7 @@ Chromium passed seven offline viewport journeys including invalid strides, recov
 ## M6
 Compared ordinary Python and browser vectors with scikit-learn 1.8.0 on three corpora, including repeated, universal and Unicode tokens and an empty note. Reviewed raw counts, smoothing, vocabulary order, logarithms and rounding. Documented the configured tokenizer and absence of vector normalisation. Reference is fixed to the original corpus. No claim of semantic representation.
 Seven Chromium offline widths and previous regressions passed. Inspected desktop and phone images.
+
+## M7
+Reviewed the positive IDF variant, saturation limits and length effects. Independent Python and JavaScript scores matched across 15 combinations including empty corpora, duplicates and parameter extremes. Ties use source order. Rankings are lexical only. No cross-method raw-score fusion.
+Seven Chromium offline widths and previous regressions passed. Inspected desktop and phone images.

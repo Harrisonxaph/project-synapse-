@@ -4,3 +4,4 @@
 input[type=checkbox]{width:22px;min-height:22px;margin:0;display:inline;vertical-align:middle;accent-color:var(--cyan)}
 .toggle{display:flex;gap:10px;min-height:46px;align-items:center}
 #results li{border-bottom:1px solid var(--line);padding:8px 0}
+#math{overflow-wrap:anywhere}
