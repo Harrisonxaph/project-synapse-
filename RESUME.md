@@ -1,2 +1,5 @@
 # Resume
-M0–M1 implemented on synapse/m01-foundation from verified main 9c787539e28b9fc70bfd60670b7e30084a8c1335. See STACK.md for the PR stack and PROGRESS.md for checks and limitations. Next verify publication and ancestry, then branch M2 and implement reversible normalisation experiments. M2–M17 and integrated qualification remain.
+
+Last implemented boundary synapse/m01-foundation at verified implementation SHA 4facff802657a4711fd99e85289a693b5fad4da3. Remote PR https://github.com/Harrisonxaph/project-synapse-/pull/1. See STACK.md for merge order and all PRs. SHAs identify tested implementation commits before the bookkeeping commit. Use git rev-parse HEAD for the tip including records.
+
+Next verify ancestry and compare Unicode transforms for M2. Remaining milestones through M17 and final qualification outstanding. WebKit, screen readers and physical devices unverified. See PROGRESS.md.
