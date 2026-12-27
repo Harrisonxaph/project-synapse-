@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Library</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a></nav><section><b>CASE 004　 /　 KNOWLEDGE LIBRARY</b><h1>Keep the original evidence</h1>
+<p>Two notes can share a title. Give each a permanent label (ID) so a later search can point back to the right copy. Metadata means details about a note, such as its filename and import date.</p>
+<small>Local IndexedDB · browser file reader · no uploads</small></section>
+<div class="grid"><article><h2>Add a note</h2>
+<label>Title<input id="title" maxlength="160"></label><label>Original text<textarea id="text" rows="4"></textarea></label><button id="add" class="primary">Save note</button>
+<h2>Import a file</h2>
+<p>Up to 100,000 bytes of UTF-8 plain TXT, CSV with title,text headers or a JSON array. Empty fields stop the entire import. Each row becomes a note. Duplicates keep separate IDs.</p>
+<label>Choose a local source<input id="file" type="file" accept=".txt,.csv,.json"></label>
+<details><summary>Examples and Python walkthrough</summary><p>Save the following as notes.json. JSON is a text format. Brackets hold an ordered array. Each pair of braces holds a record with quoted keys and values. A colon connects each key to its value.</p>
+<pre>[{"title":"Probe","text":"Moon dust"}]</pre>
+<p>Or save this as notes.csv. Quotation marks keep a comma inside a field.</p><pre>title,text
+Probe,"Moon dust, rock"</pre>
+<p>In Python put notes.json beside your script and run from that folder. This fixed example illustrates the steps. Your real files are read only by the browser.</p><div id="player"></div>
+<p>Try reading a TXT file instead. Which line can you remove? What would go wrong if the wrong folder contained another notes.json?</p></details>
+<p id="notice" role="status"></p></article>
+<article><h2>Document inspector</h2><p id="usage"></p>
+<label>Find text or title<input id="find" type="search"></label>
+<label>Matching sources<select id="select"></select></label>
+<pre id="metadata"></pre><pre id="body"></pre>
+<button id="remove">Delete selected note</button></article></div>
+<section><h2>Library backup</h2><p>Stored on this device and browser profile. Storage can be cleared or evicted. Keep a private copy. A library backup includes text and filenames. It is separate from workshop progress. Restore replaces all library notes.</p>
+<button id="backup">Download library</button><label>Restore a Synapse library<input type="file" id="restore" accept=".json"></label><button id="erase">Erase library</button></section></main>
+<script type="module" src="library-ui.mjs"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Search laboratory</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap bar"><strong><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 20L16 5L30 13L19 30Z M6 20L30 13M16 5L19 30" stroke="currentColor" fill="none"/><g fill="currentColor"><circle cx="6" cy="20" r="4"/><circle cx="16" cy="5" r="4"/><circle cx="30" cy="13" r="4"/><circle cx="19" cy="30" r="4"/></g></svg>Synapse</strong>
+<nav><a href="#start">Start here</a><a href="#lab">Search lab</a><a href="research.html">Research</a><a href="#practice">Workshop</a><a href="#progress">Progress</a></nav><small id="runtime">Checking offline support</small></div></header>
+<main class="wrap">
+<details><summary>All laboratories</summary>
+<nav aria-label="Text and sources"><a href="normal.html">Normalisation</a><a href="ranking.html">Ranking</a><a href="library.html">Library</a><a href="chunks.html">Chunking</a></nav>
+<nav aria-label="Representation"><a href="tfidf.html">TF-IDF</a><a href="bm25.html">BM25</a><a href="vectors.html">Vectors</a><a href="embeddings.html">Embeddings</a></nav>
+<nav aria-label="Application"><a href="database.html">Vector index</a><a href="pipeline.html">Pipeline &amp; RAG</a><a href="evaluation.html">Evaluation</a><a href="capstone.html">Independent challenge</a></nav></details>
+<section id="start"><b>AI ENGINEERING ACADEMY　 /　 09 • 06</b>
+<h1>Build your first search engine</h1>
+<p>Find Indie’s notes among space facts. Finding stored information is called <em>retrieval</em>. Each note is one document. Your search text is the query.</p>
+<details><summary>Start here · Read the Python in 10 minutes</summary>
+<p>Think of three slips of paper in a row. Look for the same sequence of characters on each slip. Even part of a word counts. Follow the numbered lines below with Next.</p>
+<ol>
+<li><code>documents = [...]</code> gives a list a name. A single = assigns the value on the right to the name on the left. Square brackets keep the items in order. Commas separate them. Each quoted piece of text is a string (str). The quotes mark its edges. Without the assignment the loop has no list to read.</li>
+<li><code>query = "Indie"</code> stores another string. Without quotes Python looks for a name. Change the capital I to a small i to search for different characters.</li>
+<li><code>for document in documents:</code> takes one string at a time from the list. The singular name holds just that item. Here in selects successive items. The colon starts a block. Without the loop you would need to choose each note yourself.</li>
+<li><code>if query in document:</code> asks a yes or no question. Here in checks for a substring anywhere inside the current text. The result is a Boolean (bool), True or False. Four spaces place the test inside the loop. Moving it outside would test only the last item after a nonempty loop.</li>
+<li><code>print(document)</code> calls a built-in function. Parentheses enclose its input, the current string. Eight spaces put it inside both blocks. Removing the test and moving print back four spaces would print every note. Leaving a block empty causes an indentation error.</li>
+</ol><p>Try <code>Ind</code>, <code>indie</code> and <code>dog</code>. No match means the characters are missing. It tells you nothing about whether Indie is a dog. Later, semantic retrieval will compare learned representations of meaning. It can still be wrong.</p></details></section>
+<section id="lab"><div class="bar"><b>CASE 001　 /　 EXACT SEARCH</b><small>Browser JavaScript · Python walkthrough · No model</small></div>
+<div class="controls"><label>Query<input id="query" maxlength="100"></label><button id="run" class="primary">Search all</button><button id="reset">Reset sample</button></div>
+<div class="grid"><article><div class="bar"><h2>Python inspector</h2><small id="step"></small></div>
+<div id="code"></div>
+<div class="controls"><button id="back">Previous</button><button class="primary" id="next">Next →</button><button id="play">Play</button><button id="restart">Restart</button><select aria-label="Playback speed" id="speed"><option value="2000">0.5×</option><option selected value="1000">1×</option><option value="500">2×</option></select></div>
+<div id="current"></div><p id="note" role="status"></p>
+<details open><summary>Variables · current and previous</summary><div id="variables"></div></details>
+<details><summary>Execution history</summary><ol id="history"></ol></details></article>
+<article><div class="bar"><h2>Document scan</h2><span id="count"></span></div><progress id="meter" aria-label="Documents checked"></progress>
+<div id="scan"></div><details><summary>Edit experiment copies</summary><div id="edit"></div><button id="expand">Use all 10 notes</button></details>
+<h2>Printed output</h2><div id="out"></div>
+<p>Literal, case-sensitive search preserves order and duplicates. Each note either passes or fails. Empty queries are blocked here because Python finds the empty string in every string. Spaces count.</p></article></div></section>
+<section id="practice"><b>PYTHON WORKSHOP</b><h2>Try it yourself</h2>
+<label>Exercise<select id="exercise"><option>Predict the output</option><option>Repair a search</option><option>Write independently</option><option>Transfer to recruitment</option></select></label>
+<p id="task"></p><label>Your answer<textarea id="answer" rows="5" spellcheck="false"></textarea></label>
+<div class="controls"><button id="check" class="primary">Record attempt</button><button id="hint">Hint</button><button id="solution">Show solution</button><button id="fresh">New attempt</button></div>
+<pre id="help"></pre><p id="feedback" role="status"></p></section>
+<section id="progress"><h2>Learning progress</h2><p>Evidence stays in this browser on this device. Independent work needs human review. No level is awarded automatically.</p>
+<h2>Competency evidence</h2>
+<p>Keep viewing, guided work and independent implementation separate. Save a short note describing what you did and which help you used. These entries are self-reports for a reviewer. They do not grant a level.</p>
+<form id="journal">
+<label>Area<select id="area"><option>Python programming</option><option>Mathematics</option><option>AI engineering</option><option>Retrieval and evaluation</option></select></label>
+<label>Evidence<select id="kind"><option>Viewed</option><option>Guided completion</option><option>Correct prediction</option><option>Calculation</option><option>Multiple choice</option><option>Assisted programming</option><option>Independent programming</option><option>Debugging</option><option>Independent explanation</option><option>Transfer</option></select></label>
+<label>Case, work and evidence<textarea id="evidence" required maxlength="1000"></textarea></label>
+<button>Save evidence</button></form>
+<div id="counts"></div>
+<details><summary>Attempt history</summary><ol id="attempts"></ol></details>
+<h2>Settings &amp; local data</h2><p id="storage"></p><p>Browser storage may be evicted. Export before clearing it. Import replaces your current session. Files include your text. Manage library backups and deletion separately in Library.</p>
+<button id="export">Export JSON</button><label>Import JSON<input id="import" type="file" accept=".json"></label><button id="clear">Erase workshop session</button><p role="alert" id="error"></p></section>
+</main><script type="module" src="app.mjs"></script></body></html>

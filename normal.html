@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Normalisation</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a></nav>
+<section><b>CASE 002　 /　 NORMALISATION</b><h1>Same street, different spelling</h1>
+<p>Can a search for STRASSE find Straße? Unicode gives characters such as ß a digital identity. Normalisation makes selected differences disappear. It can also merge things you meant to keep separate.</p>
+<p>Start with Lower, then change only the letter rule to Casefold. Compare the first two notes. Try removing a hyphen in a robot name, then search for art in cart. Inspect each step before trying the challenge.</p>
+<small>Browser JavaScript · Python casefold table · Python equivalents shown</small></section>
+<div class="grid"><article><h2>Experiment</h2>
+<label>Query<input id="q" value="STRASSE" maxlength="100"></label>
+<label>One note per line<textarea id="docs" rows="5" maxlength="1200">  Straße  7!
+STRASSE 17
+robot-dog
+robot dog
+cart design</textarea></label>
+<label>Letter rule<select id="mode"><option value="keep">Keep</option><option value="lower" selected>Lower</option><option value="casefold">Casefold</option></select></label>
+<label class="toggle"><input type="checkbox" id="trim">Strip edge whitespace</label>
+<label class="toggle"><input type="checkbox" id="punct">Replace . , ! ? - with spaces</label>
+<label class="toggle"><input type="checkbox" id="spaces">Split and join with one space</label>
+<label class="toggle"><input type="checkbox" id="word">Match one complete token</label>
+<button id="reset">Reset sample</button><button id="pin">Save comparison</button>
+<h2>Raw → experiment</h2><p id="summary" role="status"></p>
+<ol id="results" class="readout"></ol><p id="delta" class="readout"></p>
+<details><summary>Saved comparisons this visit</summary><pre id="history"></pre></details></article>
+<article><h2>Inspect a transformation</h2><label>Input<select id="source"></select></label>
+<div id="player"></div><p>Substring search uses <code>needle in text</code>. Word search uses <code>needle in words</code> where needle is the single query token. In a list, in requires equality with a whole item. Results stay in note order.</p>
+<p>Whitespace tokens can include punctuation. Replacing marks may create new edge spaces after strip. This lab does not unify composed and decomposed accents. Uppercase and lowercase rules can vary by Unicode version.</p></article></div>
+<section><h2>Try it independently</h2><p>Write Python to clean “  Moon-BASE  ” into “moon base”. Explain which original differences you can no longer recover. Then try a football team name.</p>
+<details><summary>Hint</summary>Change capitals first. Replace the separator before splitting.</details>
+<details><summary>Compare your solution</summary><pre>text = "  Moon-BASE  "
+text = text.casefold()
+text = text.replace("-", " ")
+words = text.split()
+text = " ".join(words)</pre>Case, hyphen and extra spaces are lost. Keep the original for citations.</details></section>
+</main><script type="module" src="normal-ui.mjs"></script></body></html>
