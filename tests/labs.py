@@ -210,6 +210,12 @@ with sync_playwright() as pw:
     inspect_lab('database',database)
 
     def pipeline():
+        loc('#budget').fill('0')
+        expect(loc('#usage')).to_contain_text('budget exhausted')
+        loc('#budget').fill('1')
+        loc('#reverse').check()
+        expect(loc('#usage')).to_contain_text('truncated')
+        loc('#reset').click()
         loc("#pair-player-advance").click()
         expect(loc("#pair-player-values")).to_contain_text("Step 2")
         expect(loc("#values")).to_contain_text("Step 1")

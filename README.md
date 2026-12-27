@@ -20,3 +20,4 @@ Case 009 uses a locally fitted LSA encoder. Run python3 embeddings.py to regener
 Case 010 builds a saved document-level index. Add sources first. Index construction is cancelable until commit. Each library write invalidates the index.
 Case 11 · Pipeline. Positive scores scale by the per-list maximum. RRF uses rank offset 60. Ties use source order. Verified 24 cases against Python.
 Case 12 · Reranking. A bounded phrase-first rule uses complete whitespace tokens. Compare before and after positions and pair count. No neural reranker runs.
+Case 13 · Context. Inspect exact JSON messages and exclusion reasons. Ten reference comparisons covered deduplication and truncation. The budget counts whitespace units in evidence only.

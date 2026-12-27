@@ -13,3 +13,4 @@ M9 verifies exported inference against the fitted estimator via python3 -m tests
 Run python3 -m tests.index_test and python3 tests/labs.py library database. Verify cancellation, reload and cross-tab deletion.
 Run python3 -m tests.hybrid_test and python3 tests/labs.py pipeline.
 Run python3 -m tests.rerank_test and python3 tests/labs.py pipeline.
+Run python3 -m tests.context_test and python3 tests/labs.py pipeline.
