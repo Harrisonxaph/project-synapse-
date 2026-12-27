@@ -5,3 +5,4 @@ Check each boundary at 375, 390, 430, 768, 820, 1024 and 1440 CSS pixels. Compar
 Run python3 -m tests.normal_test and python3 tests/labs.py with the same server for M2. Regenerate fold.mjs using python3 normalise.py under Python 3.12.
 M3 adds python3 -m tests.rank_test and the ranking journey in tests/labs.py.
 M4 adds python3 -m tests.library_test and offline import, deletion, persistence and recovery in tests/labs.py.
+Run python3 -m tests.chunks_test and tests/labs.py for Case 005.

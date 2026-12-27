@@ -7,6 +7,7 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 01 | M0–M1 | synapse/m01-foundation | main | #1 | https://github.com/Harrisonxaph/project-synapse-/pull/1 | 36e9bf96874930c5250c2ca4af80c3c549759cb3 | Implemented | Python, Node, Chromium | Improved mobile readout | WebKit and physical devices pending |
 | 02 | M2 | synapse/m02-normalisation | synapse/m01-foundation | #2 | https://github.com/Harrisonxaph/project-synapse-/pull/2 | 5ec6af2289063de880545ad64444f19e9aacdfa1 | Implemented | Python, Node, Chromium | Verified Unicode and token boundaries | WebKit and physical devices pending |
 | 03 | M3 | synapse/m03-ranking | synapse/m02-normalisation | #3 | https://github.com/Harrisonxaph/project-synapse-/pull/3 | 974e88ae49e96a3a4ae7f6fe1d974df753c854cb | Implemented | Python, Node, Chromium | Fixed and tested source line playback | WebKit and physical devices pending |
-| 04 | M4 | synapse/m04-library | synapse/m03-ranking | #4 | https://github.com/Harrisonxaph/project-synapse-/pull/4 | b3910f9c50774b9d70008269a69e4c9a01660dd4 | Implemented | Python, Node, Chromium | Checked import atomicity and recovery | WebKit and physical devices pending |
+| 04 | M4 | synapse/m04-library | synapse/m03-ranking | #4 | https://github.com/Harrisonxaph/project-synapse-/pull/4 | d7e987994b384206dfe3d378f7eb9f499754dc4a | Implemented | Python, Node, Chromium | Checked import atomicity and recovery | WebKit and physical devices pending |
+| 05 | M5 | synapse/m05-chunking | synapse/m04-library | — | — | — | Implemented | Tested | Reviewed | — |
 
-M5 through M17 each depend on the verified tip of the preceding milestone. Branch suffixes await the roadmap.
+M6 through M17 depend on their verified predecessors.
