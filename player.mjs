@@ -17,7 +17,7 @@ export function player(host){
     const end=i===frames.length-1
     if(manual||end)stop()
     const f=frames[i]
-    Array.from($('frames').children).forEach((button,j)=>button.setAttribute('aria-current',j===i))
+    Array.from($('frames').children).forEach((button,j)=>button.setAttribute('aria-current',j===(f.line??i)))
     $('prev').disabled=i===0
     $('advance').disabled=$('auto').disabled=end
     $('values').textContent='Step '+(i+1)+' · '+(f.type??(Array.isArray(f.value)?'list':'str'))+'　'+JSON.stringify(f.value)
@@ -35,13 +35,14 @@ export function player(host){
   }
   $('auto').onclick=play
   $('rate').onchange=()=>{if(timer){stop();play()}}
-  return data=>{
+  return (data,lines=data.map(x=>x.code))=>{
     frames=data
     $('frames').replaceChildren()
-    frames.forEach(({code},j)=>{
+    lines.forEach((code,j)=>{
       const button=document.createElement('button')
       button.textContent=(j+1)+'  '+code
-      button.onclick=()=>show(j)
+      button.onclick=()=>{const target=data.findIndex((x,k)=>(x.line??k)===j);if(target>=0)show(target)}
+      button.disabled=!data.some((x,k)=>(x.line??k)===j)
       $('frames').append(button)
     })
     show(0)

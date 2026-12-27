@@ -8,3 +8,5 @@ Read Start here, then press Next four times. Look for the first True test. Step 
 
 [Desktop](evidence/1440.jpg) · [Phone](evidence/390.jpg) · [Tests](TESTING.md) · [Roadmap](ROADMAP.md) · [Stack](STACK.md)
 Open Normalisation for Case 002. Pin a comparison, change Lower to Casefold and inspect note 1. See normalise.py for the Python equivalent.
+
+Case 003 uses Ranking. Follow the second note through both robot updates and compare with python3 ranking.py. The score is the occurrence count for one whitespace token.
