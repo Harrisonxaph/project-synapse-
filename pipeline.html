@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Retrieval pipeline</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="embeddings.html">Embeddings</a></nav>
+<section><b>CASE 011　 /　 RETRIEVAL PIPELINE</b><h1>Combine two searches</h1>
+<p>One judge rewards exact terms. Another compares learned vectors. Their scales differ. Give each winner a score of one by dividing positive scores by their own maximum. Compare that with voting by position alone.</p>
+<small>Browser BM25 + local LSA cosine · one passage per line</small></section>
+<div class="grid"><article><label>Query<input id="q" value="puppy ball" maxlength="120"></label>
+<label>Candidate passages<textarea id="docs" rows="6" maxlength="1500">indie labrador fetch
+football ball
+puppy
+lunar probe
+dog tennis ball</textarea></label>
+<label>Combination<select id="method"><option value="weighted">Weighted scores</option><option value="rrf">Reciprocal rank fusion</option></select></label>
+<label>Keyword weight <output id="weight"></output><input id="alpha" type="range" min="0" max="1" step=".05" value=".5"></label>
+<label>Minimum cosine, exclusive <output id="minimum"></output><input id="threshold" type="range" min="0" max="1" step=".05" value=".05"></label>
+<button id="reset">Reset example</button><pre id="trace"></pre>
+<p>Both methods lowercase and split on whitespace. BM25 uses k₁ = 1.2 and b = 0.75. Cosine ignores unknown tokens. A threshold can remove genuine evidence. No positive candidates means no ranking.</p></article>
+<article><h2>Rank movement</h2><div id="ranking" class="readout" role="status"></div>
+<label>Inspect passage<select id="pick"></select></label><pre id="details"></pre>
+<p>Each row shows keyword rank, vector rank and final rank. Missing votes contribute zero. Equal positive scores all scale to one when tied at the maximum. Ties keep source order. Reciprocal rank fusion (RRF) adds 1 / (60 + rank) from each list. It ignores score gaps and uses no slider weight.</p></article></div>
+<section><h2>Calculate one vote</h2><div id="player"></div><p>Change only the keyword weight. Explain which passage moved and why. Implement the combination on two rankings of football players. What happens when just one judge has any results?</p></section>
+<div id="stages"></div></main><script type="module" src="pipeline.mjs"></script></body></html>
