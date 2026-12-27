@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Independent engineer</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="library.html">Prepare library</a><a href="evaluation.html">Review metrics</a></nav>
+<section><b>CASE 017　 /　 ENGINEERING CHALLENGE</b><h1>Defend your retrieval decisions</h1>
+<p>Build an experiment someone else can repeat. Work across several short sessions. Choose an unfamiliar problem, prepare at least two original notes and label relevant sources before running retrieval. Include a distracting note that seems plausible.</p>
+<small>Local worker · human assessment · code remains text</small></section>
+<form id="project"><div class="grid"><article><h2>1 · Establish the task</h2>
+<div id="choose"></div>
+<label>How did you prepare the sources and decide relevance?<textarea id="preparation" required maxlength="3000"></textarea></label>
+<label>Search query<input id="q" required maxlength="120"></label>
+<label>Segmentation<select id="mode"><option value="word">Whitespace tokens</option><option value="sentence">Sentence</option><option value="paragraph">Paragraph</option></select></label>
+<div class="controls"><label>Size<input id="size" required type="number" min="1" max="50" value="12"></label>
+<label>Overlap<input id="overlap" required type="number" min="0" max="49" value="1"></label>
+<label>Top K passages<input id="k" required type="number" min="1" max="20" value="3"></label>
+<label>Context words<input id="budget" required type="number" min="1" max="2000" value="40"></label></div></article>
+<article><h2>2 · Compare with BM25</h2>
+<label>Revised retrieval<select id="weight"><option value=".5">Half BM25, half LSA</option><option value="0">LSA only</option><option value=".75">75% BM25, 25% LSA</option></select></label>
+<label class="toggle"><input type="checkbox" id="prefer">Prefer exact phrases inside top K</label>
+<label>Justify chunking and the five-dimensional embedding choice. Predict a failure.<textarea required id="design" maxlength="3000"></textarea></label>
+<p>Both methods use the same passages and budget. Repeated source IDs count once, in first-hit order. Unfilled places count as misses. Review rank and context together. An increase on one query does not establish general improvement.</p>
+<button class="primary" type="button" id="compare">Run both methods</button><button id="cancel" type="button" disabled>Cancel</button><p id="notice" role="status"></p></article></div>
+<div class="grid"><article><h2>BM25 baseline</h2><pre id="before"></pre></article><article><h2>Revised retrieval</h2><pre id="after"></pre></article></div>
+<section><h2>3 · Diagnose and implement</h2>
+<p>Run at least one revision. If the score falls, inspect unknown words, lost context and duplicate passages. Report negative results honestly. Verify each claim against original wording.</p>
+<label>Which result failed, what changed and how would you improve it?<textarea id="diagnosis" required maxlength="3000"></textarea></label>
+<label>Construct an answer or abstain. Cite passage IDs and quote support. Record contradictions.<textarea id="support" required maxlength="3000"></textarea></label>
+<label>Write a Python retrieval or evaluation function independently. Include an edge-case test.<textarea id="python" spellcheck="false" rows="8" required maxlength="6000"></textarea></label>
+<label>Record local Python test evidence or explain what still needs running. Describe transfer to another subject.<textarea id="transfer" required maxlength="3000"></textarea></label>
+<details><summary>Review rubric and competency register</summary>
+<p>Rate Python, mathematics, AI engineering and retrieval separately. Record only the evidence available. A reviewer must validate independence and transfer.</p>
+<p>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer</p><div id="rubric"></div></details>
+<p id="saved"></p>
+<p>Drafts live in this browser until a library change or draft reset. Download includes original private documents, labels, settings, model revision, metrics, passages, exact messages, code and self-assessment. Exports are not encrypted.</p>
+<button class="primary" id="export" disabled>Download evaluation report</button>
+<button type="button" id="erase">Erase draft</button></section></form></main>
+<script type="module" src="capstone-ui.mjs"></script></body></html>
