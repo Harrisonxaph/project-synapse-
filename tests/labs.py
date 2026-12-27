@@ -246,3 +246,15 @@ with sync_playwright() as pw:
         expect(loc('#ranking .hit')).not_to_have_count(0)
 
     inspect_lab('pipeline',pipeline)
+
+    def evaluation():
+        loc('#method').select_option('1')
+        loc('#k').select_option('1')
+        expect(loc('#detail')).to_contain_text('Returned · 2')
+        loc('#hold').click()
+        expect(loc('#method')).to_be_disabled()
+        expect(loc('#split')).to_contain_text('Held-out')
+        expect(loc('#question option')).to_have_count(3)
+        page.reload()
+
+    inspect_lab('evaluation',evaluation)
