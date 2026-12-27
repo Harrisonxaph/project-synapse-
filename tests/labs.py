@@ -258,3 +258,40 @@ with sync_playwright() as pw:
         page.reload()
 
     inspect_lab('evaluation',evaluation)
+
+    def research():
+        page.goto('http://127.0.0.1:8050/library.html')
+        loc('#title').fill('Rocket')
+        loc('#text').fill('moon dust')
+        loc('#add').click()
+        expect(loc('#body')).to_have_text('moon dust')
+        page.goto('http://127.0.0.1:8050/research.html')
+        expect(loc('#notice')).to_contain_text('1 library')
+        loc('#choices').locator('..').locator('summary').click()
+        loc('#name').fill('Space')
+        loc('#save').click()
+        expect(loc('#collection option')).to_have_count(3)
+        loc('#q').fill('moon')
+        loc('#run').click()
+        expect(loc('#sources')).to_contain_text('moon dust')
+        expect(loc('#past button')).to_have_count(1)
+        with page.expect_download() as download:
+            loc('#download').click()
+        import json
+        assert json.loads(download.value.path().read_text())['report']['results'][0]['text']=='moon dust'
+        page.reload()
+        expect(loc('#past button')).to_have_count(1)
+        loc('#past').locator('..').locator('summary').click()
+        loc('#past button').click()
+        expect(loc('#q')).to_have_value('moon')
+        loc('#run').click()
+        expect(loc('#results')).to_contain_text('Rocket')
+        other=page.context.new_page()
+        other.goto('http://127.0.0.1:8050/library.html')
+        other.on('dialog',lambda d:d.accept())
+        other.locator('#remove').click()
+        expect(loc('#results')).to_be_empty()
+        expect(loc('#past button')).to_have_count(0)
+        other.close()
+
+    inspect_lab('research',research)
