@@ -23,3 +23,5 @@ Seven Chromium offline widths and previous regressions passed. Inspected desktop
 ## M7
 Reviewed the positive IDF variant, saturation limits and length effects. Independent Python and JavaScript scores matched across 15 combinations including empty corpora, duplicates and parameter extremes. Ties use source order. Rankings are lexical only. No cross-method raw-score fusion.
 Seven Chromium offline widths and previous regressions passed. Inspected desktop and phone images.
+## M8
+Compared direct two-dimensional calculations and a three-dimensional fixture against Python and NumPy. Zero direction excluded and unequal dimensions rejected. Reviewed same-scale SVG axes, direction versus distance, and keyboard-operable native controls. All reference tests, M1 and M8 Chromium journeys passed at seven widths. Inspected phone and desktop images. Routes are manual examples.

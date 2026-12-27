@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Vector search</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a></nav>
+<section><b>CASE 008　 /　 VECTOR SEARCH</b><h1>Same direction or nearby?</h1>
+<p>Give a rover two instructions, east and north. The ordered pair [3, 4] means three steps east and four north. Its two positions are dimensions. Negative values mean west or south. Compare that trip with twice the journey in the same direction.</p>
+<small>Browser geometry · manual vectors · no learned embeddings</small></section>
+<div class="grid"><article><h2>Move the query</h2>
+<label>East <output id="east"></output><input type="range" min="-10" max="10" value="3" id="x"></label>
+<label>North <output id="north"></output><input type="range" min="-10" max="10" value="4" id="y"></label>
+<svg viewBox="-11 -11 22 22" width="100%" style="max-height:340px" role="img" aria-label="Query and selected path on equal east and north axes. Exact pairs below.">
+<path d="M-10 0H10 M0 -10V10" stroke="#73869a" stroke-width=".1"/>
+<g transform="scale(1,-1)"><line id="other" stroke="#c1a2ff" stroke-width=".36"/><line id="arrow" stroke="currentColor" stroke-width=".18"/><circle id="tip" fill="currentColor" r=".32"/></g></svg>
+<p id="pairs"></p><p>The plot uses both original coordinates at equal scale. No projection from higher dimensions.</p>
+<label>Metric<select id="metric"><option value="cosine">Cosine · highest first</option><option value="distance">Euclidean · lowest first</option><option value="dot">Dot · highest first</option></select></label>
+<label>Top K<select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<ol id="results" role="status"></ol><p>Keep the first K valid scores. Ties keep input order. A zero vector has no direction, so cosine excludes it.</p></article>
+<article><h2>Check a candidate</h2><label>Route<select id="candidate"></select></label>
+<p>Multiply matching positions and add for the dot product. Large values can reflect longer routes. Magnitude is straight-line length. A right triangle gives length squared as east squared plus north squared.</p>
+<pre id="working"></pre>
+<p>Cosine divides the dot product by both lengths. 1 means aligned, 0 perpendicular and −1 opposite. This measures direction, not probability. Euclidean distance measures the length of the gap between endpoints.</p>
+<div id="player"></div>
+<details><summary>NumPy refresher</summary><pre>import numpy as np
+x = np.array(a)
+y = np.array(b)
+dot = x @ y
+gap = np.linalg.norm(x - y)</pre>
+<p>Give the numerical library the short name np. Each array call converts a list into a numerical array. For these one-dimensional arrays @ multiplies corresponding entries and sums. Subtraction works position by position. The norm function returns length. Ordinary Python lists cannot be subtracted. See vectors.py for both implementations.</p></details></article></div>
+<section><h2>Choose a metric</h2><p>Set the query to [0, 0]. Which metric can still find the nearest rover? Write a Python distance function for a three-dimensional spacecraft position. Check that the two inputs use matching dimensions and units.</p></section></main>
+<script type="module" src="vectors-ui.mjs"></script></body></html>
