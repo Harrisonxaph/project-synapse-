@@ -14,3 +14,6 @@ Run python3 -m tests.index_test and python3 tests/labs.py library database. Veri
 Run python3 -m tests.hybrid_test and python3 tests/labs.py pipeline.
 Run python3 -m tests.rerank_test and python3 tests/labs.py pipeline.
 Run python3 -m tests.context_test and python3 tests/labs.py pipeline.
+
+M14 uses injected response fixtures, no model call. For live acceptance, start a trusted local llama.cpp chat service with a compatible already-owned model, restrict CORS to the local app and enter its name and port. Inspect exact messages before confirming. Check returned citations, disagreement handling, cancellation and failure recovery. Never weaken browser security.
+Run python3 -m tests.rag_test and python3 tests/labs.py pipeline.

@@ -40,4 +40,22 @@ dog tennis ball</textarea></label>
 <p>System text defines the task. The user message encodes the question and evidence as JSON. Escaped quotes separate data from fields. Labels such as P2 refer to the second input passage. Formatting cannot guarantee a model will ignore malicious text.</p>
 <div id="context-player"></div>
 <p>Try writing a function that joins two labels and texts. Compare retaining full passages with truncation at a fixed budget. Check the lost words against the original.</p></section>
+<section id="rag"><b>CASE 014　 /　 RAG WORKSPACE</b><h2>What can the evidence support?</h2>
+<p>Retrieval chooses text. Generation predicts a sequence of tokens using a language model and the supplied messages. Combining them is retrieval-augmented generation, or RAG. A fluent completion can still invent details.</p>
+<h2>Selected evidence</h2><pre id="sources"></pre>
+<p>For a contradiction test use “Indie lives in Leeds” and “Indie lives in York” with query “Indie lives”. Check both passages survived. Unless you have other evidence, report the disagreement. A citation only names a passage. It cannot prove the claim.</p>
+<details><summary>Optional local generation</summary>
+<p>Use a trusted OpenAI-compatible chat server such as llama.cpp on this device. Confirm it runs locally, has no tools or forwarding enabled and accepts this origin. On a phone, loopback points to the phone. The browser may block cross-origin access. Only Send transmits the shown messages to the specified local port. No service is required to inspect evidence.</p>
+<label>Local model name<input id="model" maxlength="100"></label>
+<label>Loopback port<input type="number" id="port" min="1" max="65535" value="8080"></label>
+<button id="send" disabled>Send to local model</button><button id="stop" disabled>Cancel</button>
+<p>Requests ask for a JSON answer and a list of source IDs. Stop waiting after 45 seconds. Cancelling a browser request may leave the server working.</p></details>
+<p role="status" id="status"></p><pre id="reply"></pre>
+<details><summary>Python citation check</summary>
+<pre>known = ["P1", "P2"]
+cited = ["P2", "P9"]
+for label in cited:
+    if label not in known:
+        print(label)</pre>
+<p>List the supplied labels, then the labels claimed in a practice response. Visit each claim. The words not in test absence, so only P9 prints. Try writing a second check for a missing citation list. Even a valid P2 can contradict the answer.</p></details></section>
 <div id="stages"></div></main><script type="module" src="pipeline.mjs"></script></body></html>

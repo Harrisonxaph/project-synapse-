@@ -1,3 +1,5 @@
+import {setupRag} from './rag-ui.mjs'
+const showRag=setupRag()
 import {contextStage,setupContext} from './context-ui.mjs'
 import {stage,setupStages} from './stages.mjs'
 import {hybrid} from './hybrid.mjs'
@@ -37,7 +39,7 @@ function update(){
   $('details').textContent=details.join('\n')
   inspect(frames)
   const pairs=stage(rows,q)
-  contextStage(q,pairs)
+  showRag(contextStage(q,pairs))
 }
 for(const id of ['docs','q','alpha','method','threshold','pick'])$(id).oninput=update
 $('reset').onclick=()=>{
