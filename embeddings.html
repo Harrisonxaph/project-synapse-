@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Embeddings</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="vectors.html">Vectors</a></nav>
+<section><b>CASE 009　 /　 EMBEDDINGS</b><h1>Can puppy find a Labrador?</h1>
+<p>A word can be useful even when absent from a note. Learn which words appear together in tiny training examples. An embedding is a list of numbers produced by a model. Use the same model on the query and each note so their coordinates mean the same thing.</p>
+<small id="runtime"></small></section>
+<div class="grid"><article><h2>Compare retrieval</h2>
+<label>Query<input id="query" value="puppy" maxlength="100"></label>
+<label>One note per line<textarea id="docs" maxlength="600" rows="5">indie labrador
+moon probe
+football team
+python program
+sensor arm</textarea></label>
+<button id="reset">Reset example</button>
+<h2>Keyword count</h2><p id="keyword"></p><h2>Learned cosine</h2><ol id="results" role="status"></ol>
+<p>Keyword counts use distinct query terms after lowercasing. Cosine ranks every nonzero vector, including weak matches. Scores near zero may be numerical noise. Try puppy, lunar, ball and a made-up word.</p>
+<details><summary>Inspect training data</summary><pre id="training"></pre></details></article>
+<article><h2>Inspect inference</h2><label>Input<select id="source"></select></label>
+<pre id="info"></pre><div id="player"></div>
+<p>Training fitted five directions to a table of word counts using truncated singular value decomposition (SVD). It approximates many columns with five coordinates. Inference means using those fixed weights on new text. Each coordinate is a sum of contributions. No dimension has a guaranteed human label.</p></article></div>
+<section><h2>What the model misses</h2>
+<p>Whitespace splitting keeps punctuation attached. Unknown tokens contribute nothing. Word order disappears. Compare “dog not robot” with “robot not dog”. Neither word counts nor this model can reliably represent negation.</p>
+<details><summary>From a small encoder to a pretrained transformer</summary>
+<p>A pretrained model has already learned weights before you use it. Sentence Transformers can turn a list of strings into vectors with model.encode. A tokenizer usually creates smaller pieces. PyTorch can run the learned tensor operations, then pooling combines token outputs into a sentence vector. The pooling rule, dimension and allowed input length depend on the model.</p>
+<p>Hugging Face distributes model files and model cards. Check licence, revision, language, training data and query instructions before use. ONNX Runtime can run compatible exported graphs on some devices. None of these transformer tools run here. This small LSA encoder trades coverage for offline inspection.</p></details>
+<p>Independent task · Write a loop that adds the learned vectors for two known words. Predict what happens if one is repeated, then test both word orders.</p></section></main>
+<script type="module" src="embeddings-ui.mjs"></script></body></html>

@@ -9,3 +9,4 @@ Run python3 -m tests.chunks_test and tests/labs.py for Case 005.
 M6 requires scikit-learn 1.8.0 for regeneration with python3 tfidf.py and comparison via python3 -m tests.tfidf_test. The browser has no such dependency.
 Run python3 -m tests.bm25_test and tests/labs.py for Case 007.
 M8 uses NumPy for python3 -m tests.vectors_test. Pass space-separated page stems to tests/labs.py to run selected cases.
+M9 verifies exported inference against the fitted estimator via python3 -m tests.embeddings_test. Numerical libraries can change SVD orientation across versions. Keep generator and recorded output together.
