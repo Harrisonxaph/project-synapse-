@@ -14,6 +14,7 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 08 | M8 | synapse/m08-vectors | synapse/m07-bm25 | #8 | https://github.com/Harrisonxaph/project-synapse-/pull/8 | 599b66c6642d23c5766de512be0a7ff332f543db | Implemented | Python, Node, Chromium | Verified NumPy geometry | WebKit and physical devices pending |
 | 09 | M9 | synapse/m09-embeddings | synapse/m08-vectors | #9 | https://github.com/Harrisonxaph/project-synapse-/pull/9 | a4c55558b756b152b35a71ea6eae183c80bd158e | Implemented | Python, Node, Chromium | Verified learned projections | WebKit and physical devices pending |
 | 10 | M10 | synapse/m10-index | synapse/m09-embeddings | #10 | https://github.com/Harrisonxaph/project-synapse-/pull/10 | 542fbf7d935060a2709e8524565e1561c8e03304 | Implemented | Python, Node, Chromium | Verified cancellation and cross-tab deletion | WebKit and physical devices pending |
-| 11 | M11 | synapse/m11-hybrid | synapse/m10-index | #11 | https://github.com/Harrisonxaph/project-synapse-/pull/11 | fb9edc07509834035c8a7477e69269e4ce15e2b5 | Implemented | Python, Node, Chromium | Verified 24 fusion cases | WebKit and physical devices pending |
+| 11 | M11 | synapse/m11-hybrid | synapse/m10-index | #11 | https://github.com/Harrisonxaph/project-synapse-/pull/11 | badc22ddd249954ee76322f129eb20eb9fe08e8d | Implemented | Python, Node, Chromium | Verified 24 fusion cases | WebKit and physical devices pending |
+| 12 | M12 | synapse/m12-reranking | synapse/m11-hybrid | #12 | https://github.com/Harrisonxaph/project-synapse-/pull/12 | f8d10756b65da2381e8af985d7829bac43865112 | Implemented | Python, Node, Chromium | Tested shortlist omissions and rank changes | WebKit and physical devices pending |
 
-M12 through M17 depend on their verified predecessors.
+M13 through M17 depend on their verified predecessors.

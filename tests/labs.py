@@ -210,6 +210,17 @@ with sync_playwright() as pw:
     inspect_lab('database',database)
 
     def pipeline():
+        loc("#pair-player-advance").click()
+        expect(loc("#pair-player-values")).to_contain_text("Step 2")
+        expect(loc("#values")).to_contain_text("Step 1")
+        loc('#docs').fill('ball puppy\npuppy ball')
+        loc('#window').select_option('1')
+        expect(loc('#omitted')).to_contain_text('P2')
+        loc('#window').select_option('2')
+        expect(loc('#moves')).to_contain_text('P2 · 2 → 1')
+        loc('#rerank').uncheck()
+        expect(loc('#moves')).to_contain_text('P1 · 1 → 1')
+        loc('#reset').click()
         loc('#alpha').fill('1')
         expect(loc('#ranking p').first).to_contain_text('P3')
         loc('#method').select_option('rrf')

@@ -12,3 +12,4 @@ M8 uses NumPy for python3 -m tests.vectors_test. Pass space-separated page stems
 M9 verifies exported inference against the fitted estimator via python3 -m tests.embeddings_test. Numerical libraries can change SVD orientation across versions. Keep generator and recorded output together.
 Run python3 -m tests.index_test and python3 tests/labs.py library database. Verify cancellation, reload and cross-tab deletion.
 Run python3 -m tests.hybrid_test and python3 tests/labs.py pipeline.
+Run python3 -m tests.rerank_test and python3 tests/labs.py pipeline.
