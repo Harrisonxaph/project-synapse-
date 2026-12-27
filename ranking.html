@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Ranking</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="normal.html">Normalisation</a></nav>
+<section><b>CASE 003　 /　 RANKING</b><h1>Which note comes first?</h1>
+<p>Imagine tally marks beside each word. A dictionary pairs each label (key) with its tally (value). Two sightings of robot give 0 + 1 + 1 = 2. The frequency is the count. Use it as a simple score, then sort the largest first.</p>
+<p>We split on whitespace and keep punctuation and capitals. Change robot to dog. Can the same note keep first place? Repetition can promote noisy text. A count measures neither accuracy nor meaning.</p>
+<small>JavaScript Map and stable sorting · Python equivalent below</small></section>
+<div class="grid"><article><h2>Frequency ranking</h2>
+<label>One keyword<input id="term" maxlength="80" value="robot"></label>
+<label>Notes, one per line<textarea id="notes" rows="6" maxlength="600">robot dog
+robot robot arm
+dog
+robot lab</textarea></label>
+<button id="baseline">Reset example</button>
+<p id="status" role="status"></p><div id="ranked" class="readout"></div>
+<details><summary>How Python sorts the scores</summary>
+<pre>scores = {0: 1, 1: 2, 3: 1}
+order = sorted(scores,
+               key=scores.get,
+               reverse=True)</pre>
+<p>For the starting query, keep only positive counts. Each colon pairs a zero-based note index with its score. Commas separate entries. Passing the dictionary to sorted gives it the keys. The key argument names a function for looking up each score. Leave off parentheses here so sorted can call it for each index.</p>
+<p>reverse=True puts the largest first. Omit it and small counts lead. Equal values keep input order. The returned list [1, 0, 3] means notes 2, 1 and 4. Sorting changes the view, leaving the original notes intact.</p></details></article>
+<article><h2>Inside a function</h2><label>Trace this note<select id="pick"></select></label>
+<pre id="args"></pre><div id="player"></div>
+<details><summary>Shortcut after the loop lesson</summary><pre>from collections import Counter
+counts = Counter(words)
+points = counts[term]</pre>
+<p>Import brings a ready-made counting tool from the Python standard library. Calling it with the list creates a dictionary-like tally. Brackets retrieve the count by key. Counter gives zero for missing items where an ordinary dictionary lookup would raise an error. Try the manual loop first to see each update.</p></details></article></div>
+<section><h2>Debug a scout’s notebook</h2><p>A scout writes “pass pass shot”. A counter returns 1 for pass because return sits inside the loop. Write a corrected function from memory. Test an empty list and a tie. Explain why repeating pass does not prove player quality.</p>
+<details><summary>Hint</summary>Finish all updates before returning. Trace the second pass above.</details>
+<details><summary>Check your reasoning</summary>Return at four spaces. Expect 2 for pass, 0 on an empty list and original order for ties. Compare with ranking.py.</details></section></main>
+<script type="module" src="ranking-ui.mjs"></script></body></html>

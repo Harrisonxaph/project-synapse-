@@ -3,3 +3,4 @@ Use Python 3.12, Node 22+ and Playwright for Python with Chromium on PATH. Run `
 
 Check each boundary at 375, 390, 430, 768, 820, 1024 and 1440 CSS pixels. Compare program states and output, invalidation, keyboard activation, reduced motion, local persistence, export, reset and offline reload. Inspect images. Separately verify touch, zoom, landscape, VoiceOver and storage pressure on real devices before release.
 Run python3 -m tests.normal_test and python3 tests/labs.py with the same server for M2. Regenerate fold.mjs using python3 normalise.py under Python 3.12.
+M3 adds python3 -m tests.rank_test and the ranking journey in tests/labs.py.

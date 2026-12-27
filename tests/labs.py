@@ -47,3 +47,23 @@ with sync_playwright() as pw:
         loc('#advance').click()
 
     inspect_lab('normal',normal)
+
+    def ranking():
+        expect(loc('#ranked p').first).to_contain_text('Note 2 · 2 hits')
+        expect(loc('#ranked p').nth(1)).to_contain_text('Note 1')
+        loc('#term').fill('dog')
+        expect(loc('#ranked p').first).to_contain_text('Note 1')
+        loc('#term').fill('dog cat')
+        expect(loc('#ranked')).to_be_empty()
+        loc('#baseline').click()
+        loc('#pick').select_option(index=1)
+        for _ in range(6):
+            loc('#advance').click()
+        expect(loc('#values')).to_contain_text('"robot":2')
+        expect(loc('#frames button[aria-current=true]')).to_contain_text('counts[word]')
+        loc('#again').click()
+        for index,line in enumerate([1,6,2,3,4,3,4,3,4,5,6]):
+            if index: loc('#advance').click()
+            expect(loc('#frames button').nth(line-1)).to_have_attribute('aria-current','true')
+
+    inspect_lab('ranking',ranking)
