@@ -1,2 +1,4 @@
 # Local ownership
 No analytics, external model requests or document transmission. The origin stores session JSON in localStorage and static files in Cache Storage. Neither is encrypted. Other users of a shared profile can see data. Quotas and eviction vary. Export before clearing. Erase local session replaces experiments and attempts with defaults. Clear site data to remove shell assets too. Treat backups as private and untrusted. Validate shape and render text nodes only. Never execute documents as instructions.
+
+M4 uses IndexedDB separately from workshop state. Erase both via their respective controls, or clear all origin data for a full reset. File bytes are decoded locally and rendered as text. No active document formats are supported. Backup filenames and text are private. Imported provenance labels are user-supplied and cannot establish authenticity.

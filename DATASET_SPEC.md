@@ -1,2 +1,5 @@
 # Data
 sample is an immutable fictional collection of ten single-line notes. First three are the lesson. Index identifies a slot within an experiment only. Empty strings and duplicates are valid. Edits change copies. Limit each field to 300 UTF-16 units and queries to 100. Later imports require persistent IDs, version, location, transformation log and chunk offsets into immutable originals. Never use a changing rank as identity.
+
+## M4
+Each immutable note has a UUID, version 1, title, text, format, source label, one-based record position and ISO import time. Preserve decoded field contents. Container bytes and unrelated columns are not archived. UTF-8 imports are limited to 100,000 bytes, 100 notes and 1.5 MB total serialized JSON. This is a conservative product bound, not a measured phone limit. CSV uses two columns in title,text order and supports doubled quotes and embedded newlines. JSON requires an array of objects with title and text. Duplicate content gets separate IDs. Backup restores original IDs.

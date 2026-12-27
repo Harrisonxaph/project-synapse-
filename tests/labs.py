@@ -67,3 +67,38 @@ with sync_playwright() as pw:
             expect(loc('#frames button').nth(line-1)).to_have_attribute('aria-current','true')
 
     inspect_lab('ranking',ranking)
+
+    page.on('dialog',lambda d:d.accept())
+    def library():
+        loc('#title').fill('Rocket')
+        loc('#text').fill('Moon dust')
+        loc('#add').click()
+        expect(loc('#body')).to_have_text('Moon dust')
+        meta=loc('#metadata').text_content()
+        page.reload()
+        expect(loc('#metadata')).to_have_text(meta)
+        for filename,data,count in [
+          ('a.txt',b'<script>alert(1)</script>',2),
+          ('a.csv',b'title,text\nx,"hello, there"',3),
+          ('a.json',b'[{"title":"n","text":"evidence"}]',4)]:
+            loc('#file').set_input_files(dict(name=filename,mimeType='text/plain',buffer=data))
+            expect(loc('#select option')).to_have_count(count)
+        loc('#file').set_input_files(dict(name='invalid.csv',mimeType='text/plain',buffer=b'title,text\nx,y\nz'))
+        expect(loc('#notice')).to_contain_text('failed')
+        expect(loc('#select option')).to_have_count(4)
+        loc('#find').fill('script')
+        expect(loc('#body')).to_have_text('<script>alert(1)</script>')
+        loc('#remove').click()
+        expect(loc('#select option')).to_have_count(3)
+        with page.expect_download() as download:
+            loc('#backup').click()
+        loc('#erase').click()
+        expect(loc('#select option')).to_have_count(0)
+        loc('#restore').set_input_files(download.value.path())
+        expect(loc('#metadata')).to_have_text(meta)
+        loc('#erase').click()
+        expect(loc('#select option')).to_have_count(0)
+        page.get_by_text('Examples and Python walkthrough').click()
+        loc('#advance').click()
+
+    inspect_lab('library',library)
