@@ -47,3 +47,4 @@ details{margin:6px 0}
 @media(prefers-reduced-motion:no-preference){.active{animation:arrive .28s ease-out}@keyframes arrive{from{transform:translateX(-4px)}}}
 @media(max-width:850px){.grid{grid-template-columns:1fr}article,#practice,#progress{padding:13px}nav{gap:2px;font-size:14px}.controls{gap:7px}button{padding:9px}#code{font-size:14px}.row{font-size:15px}}
 #current{overflow-wrap:anywhere;color:var(--cyan)}
+nav a{display:inline-flex;align-items:center;min-height:46px;min-width:44px}

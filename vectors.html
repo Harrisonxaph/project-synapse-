@@ -5,8 +5,8 @@
 <p>Give a rover two instructions, east and north. The ordered pair [3, 4] means three steps east and four north. Its two positions are dimensions. Negative values mean west or south. Compare that trip with twice the journey in the same direction.</p>
 <small>Browser geometry · manual vectors · no learned embeddings</small></section>
 <div class="grid"><article><h2>Move the query</h2>
-<label>East <output id="east"></output><input type="range" min="-10" max="10" value="3" id="x"></label>
-<label>North <output id="north"></output><input type="range" min="-10" max="10" value="4" id="y"></label>
+<label for="x">East <output id="east"></output><input type="range" min="-10" max="10" value="3" id="x"></label>
+<label for="y">North <output id="north"></output><input type="range" min="-10" max="10" value="4" id="y"></label>
 <svg viewBox="-11 -11 22 22" width="100%" style="max-height:340px" role="img" aria-label="Query and selected path on equal east and north axes. Exact pairs below.">
 <path d="M-10 0H10 M0 -10V10" stroke="#73869a" stroke-width=".1"/>
 <g transform="scale(1,-1)"><line id="other" stroke="#c1a2ff" stroke-width=".36"/><line id="arrow" stroke="currentColor" stroke-width=".18"/><circle id="tip" fill="currentColor" r=".32"/></g></svg>
