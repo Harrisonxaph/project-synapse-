@@ -1,0 +1,6 @@
+#frames button{display:block;width:100%;text-align:left;font:14px/1.6 monospace;overflow-wrap:anywhere;white-space:pre-wrap;margin:5px 0}
+#frames button[aria-current=true]{border-color:var(--cyan);background:#143849}
+.readout{overflow-wrap:anywhere;white-space:pre-wrap}
+input[type=checkbox]{width:22px;min-height:22px;margin:0;display:inline;vertical-align:middle;accent-color:var(--cyan)}
+.toggle{display:flex;gap:10px;min-height:46px;align-items:center}
+#results li{border-bottom:1px solid var(--line);padding:8px 0}
