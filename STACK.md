@@ -10,6 +10,6 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 04 | M4 | synapse/m04-library | synapse/m03-ranking | #4 | https://github.com/Harrisonxaph/project-synapse-/pull/4 | d7e987994b384206dfe3d378f7eb9f499754dc4a | Implemented | Python, Node, Chromium | Checked import atomicity and recovery | WebKit and physical devices pending |
 | 05 | M5 | synapse/m05-chunking | synapse/m04-library | #5 | https://github.com/Harrisonxaph/project-synapse-/pull/5 | f889ba6ae1a9aa3af0fc4f9a886722eceb6636e0 | Implemented | Python, Node, Chromium | Verified offsets and overlap | WebKit and physical devices pending |
 | 06 | M6 | synapse/m06-tfidf | synapse/m05-chunking | #6 | https://github.com/Harrisonxaph/project-synapse-/pull/6 | e3c93a4e57ce674f8c86779648c075c199487418 | Implemented | Python, Node, Chromium | Matched three scikit-learn corpora | WebKit and physical devices pending |
-| 07 | M7 | synapse/m07-bm25 | synapse/m06-tfidf | — | — | — | Implemented | Tested | Reviewed | — |
+| 07 | M7 | synapse/m07-bm25 | synapse/m06-tfidf | #7 | https://github.com/Harrisonxaph/project-synapse-/pull/7 | ebccd942f7e1855d6c417b40282b35f57b6283e6 | Implemented | Python, Node, Chromium | Matched 15 reference configurations | WebKit and physical devices pending |
 
 M8 through M17 depend on their verified predecessors.
