@@ -17,3 +17,4 @@ Case 006 opens TF-IDF. Change one note and inspect the weight for moon. The reco
 Case 007 compares BM25 with counts and summed TF-IDF. Change b to isolate the effect of length.
 Case 008 plots two rover coordinates directly. Compare cosine and distance, then try a zero vector.
 Case 009 uses a locally fitted LSA encoder. Run python3 embeddings.py to regenerate model.mjs with scikit-learn 1.8.0. Rebuild all dependent indexes when changing model revisions.
+Case 010 builds a saved document-level index. Add sources first. Index construction is cancelable until commit. Each library write invalidates the index.

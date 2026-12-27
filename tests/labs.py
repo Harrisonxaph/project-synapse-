@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright,expect
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
-    page=browser.new_page(reduced_motion='reduce')
+    page=browser.new_context(reduced_motion='reduce').new_page()
     page.set_default_timeout(3000)
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
@@ -179,3 +179,32 @@ with sync_playwright() as pw:
         loc('#advance').click()
 
     inspect_lab('embeddings',embeddings)
+
+    def database():
+        page.goto('http://127.0.0.1:8050/library.html')
+        loc('#title').fill('Space')
+        loc('#text').fill('moon')
+        loc('#add').click()
+        expect(loc('#body')).to_have_text('moon')
+        page.goto('http://127.0.0.1:8050/database.html')
+        expect(loc('#build')).to_be_enabled()
+        page.evaluate("document.querySelector('#build').click();document.querySelector('#cancel').click()")
+        expect(loc('#notice')).to_contain_text('Cancelled')
+        loc('#build').click()
+        expect(loc('#notice')).to_contain_text('saved')
+        page.reload()
+        expect(loc('#notice')).to_contain_text('Loaded')
+        loc('#format').select_option('csv')
+        expect(loc('#results')).to_be_empty()
+        loc('#format').select_option('all')
+        loc('#query').fill('moon')
+        expect(loc('#results')).to_contain_text('1.00000')
+        other=page.context.new_page()
+        other.goto('http://127.0.0.1:8050/library.html')
+        other.on('dialog',lambda d:d.accept())
+        other.locator('#remove').click()
+        expect(loc('#storage')).to_contain_text('0 sources')
+        expect(loc('#results')).to_be_empty()
+        other.close()
+
+    inspect_lab('database',database)

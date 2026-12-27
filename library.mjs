@@ -82,11 +82,32 @@ export function transaction(change){
         try{
           const previous=read.result??[]
           result=check(change?change(previous):previous)
-          if(change)store.put(result,'notes')
+          if(change){store.delete('vectors');store.delete('research');store.put(result,'notes')}
         }catch(error){reject(error);tx.abort()}
       }
       tx.oncomplete=()=>{db.close();resolve(result)}
       tx.onabort=()=>{db.close();reject(tx.error??Error('Storage unavailable'))}
+    }
+  })
+}
+
+// Compare the exact snapshot at commit time. Even a same-ID restore invalidates work.
+export async function artifact(key,snapshot,value){
+  const open=indexedDB.open('synapse-library',1)
+  return new Promise((resolve,reject)=>{
+    open.onerror=()=>reject(open.error)
+    open.onupgradeneeded=()=>open.result.createObjectStore('collection')
+    open.onsuccess=()=>{
+      const db=open.result
+      const tx=db.transaction('collection',value===undefined?'readonly':'readwrite')
+      const store=tx.objectStore('collection')
+      const notes=store.get('notes'),prior=store.get(key)
+      notes.onsuccess=()=>{
+        if(JSON.stringify(check(notes.result??[]))!==JSON.stringify(snapshot)){tx.abort();return}
+        if(value!==undefined)store.put(value,key)
+      }
+      tx.onabort=()=>{db.close();reject(tx.error??Error('Collection changed. Reload and retry.'))}
+      tx.oncomplete=()=>{db.close();resolve(value??prior.result)}
     }
   })
 }
