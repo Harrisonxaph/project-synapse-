@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · TF-IDF</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a></nav>
+<section><b>CASE 006　 /　 TF-IDF</b><h1>Which words stand out?</h1>
+<p>Imagine three sample bags. A label on just one bag helps you distinguish it. Count moon twice in bag 1, then count the bags mentioning moon. These are different questions even when both answers happen to be 2.</p>
+<p>Term frequency (TF) counts occurrences in one note. Document frequency (DF) counts notes with at least one occurrence. Inverse document frequency (IDF) gives common words less weight.</p>
+<small>Live JavaScript · fixed scikit-learn reference · case-sensitive whitespace tokens</small></section>
+<div class="grid"><article><h2>Three notes</h2>
+<label>1<input id="d0" maxlength="120"></label><label>2<input id="d1" maxlength="120"></label><label>3<input id="d2" maxlength="120"></label>
+<button id="reset">Reset example</button>
+<h2>Build a vector</h2><p>A vector is an ordered list of numbers. Each position stands for the same word in every row. A zero means the word is missing.</p>
+<div id="matrix" class="readout"></div>
+<details><summary>Check against scikit-learn</summary><pre id="comparison"></pre>
+<p>Python recorded this baseline locally with TfidfVectorizer. fit_transform learns a vocabulary and document frequencies, then builds rows of weights. toarray materialises every cell. Avoid this last step on large collections.</p>
+<pre>from sklearn.feature_extraction.text import TfidfVectorizer
+v = TfidfVectorizer(
+    tokenizer=str.split, token_pattern=None,
+    lowercase=False, norm=None,
+    smooth_idf=True)
+rows = v.fit_transform(docs).toarray()</pre>
+<p>The first line imports the tool. The next call configures it. Use Python splitting instead of a pattern, keep capitals, skip length scaling and add one to the counts used for IDF. Defaults would give a different result. See tfidf.py.</p></details></article>
+<article><h2>Inspect one cell</h2>
+<label>Document<select id="row"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Term<select id="term"></select></label>
+<pre id="calc" role="status"></pre>
+<p>Divide to compare the collection size N with DF. Add one to both before dividing to soften rare words. A ratio of 2 means twice as large.</p>
+<p>The natural logarithm asks which power of e (about 2.718) gives that ratio. It compresses big differences. Doubling a ratio adds about 0.693 to its log. log(1) is 0, so we add 1 afterward to keep even a universal word at weight 1.</p>
+<div id="player"></div></article></div>
+<section><h2>Try it yourself</h2><p>Add rock to every note. Predict its IDF, then check. Write the formula in Python and explain why doubling a word in just one note affects TF but may leave DF unchanged. A rare typo can score highly. Rarity does not guarantee relevance.</p></section>
+</main><script type="module" src="tfidf-ui.mjs"></script></body></html>

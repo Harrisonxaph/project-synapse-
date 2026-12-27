@@ -122,3 +122,18 @@ with sync_playwright() as pw:
         loc('#nextChunk').click()
 
     inspect_lab('chunks',chunks)
+
+    def tfidf():
+        expect(loc('#calc')).to_contain_text('2.57536')
+        loc('#term').select_option('rock')
+        expect(loc('#calc')).to_contain_text('1.69315')
+        loc('#d1').fill('rock')
+        loc('#d2').fill('rock')
+        expect(loc('#calc')).to_contain_text('DF = 3')
+        expect(loc('#calc')).to_contain_text('ln(ratio) = 0')
+        for i in range(3):
+            loc('#d'+str(i)).fill('')
+        expect(loc('#calc')).to_contain_text('No vocabulary')
+        loc('#reset').click()
+
+    inspect_lab('tfidf',tfidf)
