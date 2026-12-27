@@ -208,3 +208,15 @@ with sync_playwright() as pw:
         other.close()
 
     inspect_lab('database',database)
+
+    def pipeline():
+        loc('#alpha').fill('1')
+        expect(loc('#ranking p').first).to_contain_text('P3')
+        loc('#method').select_option('rrf')
+        expect(loc('#alpha')).to_be_disabled()
+        loc('#q').fill('zzzz')
+        expect(loc('#ranking .hit')).to_have_count(0)
+        loc('#reset').click()
+        expect(loc('#ranking .hit')).not_to_have_count(0)
+
+    inspect_lab('pipeline',pipeline)

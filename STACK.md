@@ -13,6 +13,7 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 07 | M7 | synapse/m07-bm25 | synapse/m06-tfidf | #7 | https://github.com/Harrisonxaph/project-synapse-/pull/7 | 3dece0ca50587656b937cd3c934ddea2f41ba91c | Implemented | Python, Node, Chromium | Matched 15 reference configurations | WebKit and physical devices pending |
 | 08 | M8 | synapse/m08-vectors | synapse/m07-bm25 | #8 | https://github.com/Harrisonxaph/project-synapse-/pull/8 | 599b66c6642d23c5766de512be0a7ff332f543db | Implemented | Python, Node, Chromium | Verified NumPy geometry | WebKit and physical devices pending |
 | 09 | M9 | synapse/m09-embeddings | synapse/m08-vectors | #9 | https://github.com/Harrisonxaph/project-synapse-/pull/9 | a4c55558b756b152b35a71ea6eae183c80bd158e | Implemented | Python, Node, Chromium | Verified learned projections | WebKit and physical devices pending |
-| 10 | M10 | synapse/m10-index | synapse/m09-embeddings | #10 | https://github.com/Harrisonxaph/project-synapse-/pull/10 | 16282660080fdb54e4afd751b278ea1bad635723 | Implemented | Python, Node, Chromium | Verified cancellation and cross-tab deletion | WebKit and physical devices pending |
+| 10 | M10 | synapse/m10-index | synapse/m09-embeddings | #10 | https://github.com/Harrisonxaph/project-synapse-/pull/10 | 542fbf7d935060a2709e8524565e1561c8e03304 | Implemented | Python, Node, Chromium | Verified cancellation and cross-tab deletion | WebKit and physical devices pending |
+| 11 | M11 | synapse/m11-hybrid | synapse/m10-index | #11 | https://github.com/Harrisonxaph/project-synapse-/pull/11 | fb9edc07509834035c8a7477e69269e4ce15e2b5 | Implemented | Python, Node, Chromium | Verified 24 fusion cases | WebKit and physical devices pending |
 
-M11 through M17 depend on their verified predecessors.
+M12 through M17 depend on their verified predecessors.
