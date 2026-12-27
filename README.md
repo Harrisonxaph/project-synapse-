@@ -7,3 +7,4 @@ Run `python3 -m http.server 8050 --bind 127.0.0.1` in this folder. Open http://1
 Read Start here, then press Next four times. Look for the first True test. Step through the Moon note and check why print is skipped. Try lowercase indie, then reset. Expand the experiment copies for ten notes. Finish with an independent workshop attempt. Run `python3 reference.py` for the original Python comparison.
 
 [Desktop](evidence/1440.jpg) · [Phone](evidence/390.jpg) · [Tests](TESTING.md) · [Roadmap](ROADMAP.md) · [Stack](STACK.md)
+Open Normalisation for Case 002. Pin a comparison, change Lower to Casefold and inspect note 1. See normalise.py for the Python equivalent.

@@ -1,0 +1,49 @@
+export const $=id=>document.getElementById(id)
+export function player(host){
+  host.innerHTML=`<div id="frames"></div><div class="controls">
+    <button id="prev">Previous</button><button class="primary" id="advance">Next</button>
+    <button id="auto">Play</button><button id="again">Restart</button>
+    <select id="rate" aria-label="Speed"><option value="2000">0.5×</option><option selected value="1000">1×</option><option value="500">2×</option></select></div>
+    <div class="readout" role="status" id="values"></div><p id="explain"></p>
+    <details><summary>History</summary><pre id="log"></pre></details>`
+  let frames=[],i=0,timer
+  function stop(){
+    clearInterval(timer)
+    timer=null
+    $('auto').textContent='Play'
+  }
+  function show(index,manual=true){
+    i=index
+    const end=i===frames.length-1
+    if(manual||end)stop()
+    const f=frames[i]
+    Array.from($('frames').children).forEach((button,j)=>button.setAttribute('aria-current',j===i))
+    $('prev').disabled=i===0
+    $('advance').disabled=$('auto').disabled=end
+    $('values').textContent='Step '+(i+1)+' · '+(f.type??(Array.isArray(f.value)?'list':'str'))+'　'+JSON.stringify(f.value)
+      +'\nPrevious step　'+(i?JSON.stringify(frames[i-1].value):'—')
+    $('explain').textContent=f.note
+    $('log').textContent=frames.slice(0,i+1).map(x=>x.code+' → '+JSON.stringify(x.value)).join('\n')
+  }
+  $('prev').onclick=()=>show(i-1)
+  $('advance').onclick=()=>show(i+1)
+  $('again').onclick=()=>show(0)
+  function play(){
+    if(timer)return stop()
+    $('auto').textContent='Pause'
+    timer=setInterval(()=>show(i+1,false),Number($('rate').value))
+  }
+  $('auto').onclick=play
+  $('rate').onchange=()=>{if(timer){stop();play()}}
+  return data=>{
+    frames=data
+    $('frames').replaceChildren()
+    frames.forEach(({code},j)=>{
+      const button=document.createElement('button')
+      button.textContent=(j+1)+'  '+code
+      button.onclick=()=>show(j)
+      $('frames').append(button)
+    })
+    show(0)
+  }
+}
