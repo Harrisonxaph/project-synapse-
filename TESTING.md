@@ -19,3 +19,22 @@ M14 uses injected response fixtures, no model call. For live acceptance, start a
 Run python3 -m tests.rag_test and python3 tests/labs.py pipeline.
 Run python3 -m tests.evaluation_test and python3 tests/labs.py evaluation.
 Run python3 -m tests.research_test and python3 tests/labs.py research.
+
+## Integrated qualification
+
+Use Node 24, Python 3.12 with NumPy, scikit-learn 1.8.0 and Playwright, system Chromium and Playwright WebKit with its Linux runtime libraries. From the repository root start the README server in another terminal. Run the following commands.
+
+```sh
+for file in tests/*_test.py; do python3 -m "tests.$(basename "$file" .py)" || exit 1; done
+python3 tests/browser.py
+python3 tests/labs.py
+python3 tests/browser.py webkit
+python3 tests/labs.py webkit
+python3 tests/qualification.py
+node tests/performance.mjs
+python3 tests/stack.py
+```
+
+The stack audit needs local milestone branches. Chromium checks use offline emulation and write screenshot evidence. WebKit uses an ephemeral loopback server and actually shuts it down after caching. Playwright's WebKit offline emulation returned an internal navigation error on this Linux host. For this environment missing WebKit libraries were unpacked in temporary storage and a launcher supplied their library path. No runtime dependency was added to the product.
+
+The qualification smoke test checks visible native controls in initial states, not every expanded state. It checks dimensions, label presence, one primary heading, duplicate IDs, viewport width, touch activation, page errors and page request origins. It does not establish WCAG conformance. Application tests never send personal data to a model.

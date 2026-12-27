@@ -1,27 +1,31 @@
+from offline import Origin
 import sys
 import shutil
 from playwright.sync_api import sync_playwright,expect
 
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    engine='webkit' if 'webkit' in sys.argv else 'chromium'
+    if engine=='webkit':sys.argv.remove('webkit')
+    browser=getattr(pw,engine).launch(executable_path=shutil.which(engine))
     page=browser.new_context(reduced_motion='reduce').new_page()
     page.set_default_timeout(3000)
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
-    page.goto('http://127.0.0.1:8050/')
+    origin=Origin(engine)
+    page.goto(origin.url)
     loc=page.locator
     expect(loc('#runtime')).to_contain_text('ready')
     page.reload()
-    page.context.set_offline(True)
+    origin.disconnect(page)
 
     def inspect_lab(name, check):
         if sys.argv[1:] and name not in sys.argv[1:]: return
         for width in [375,390,430,768,820,1024,1440]:
             page.set_viewport_size(dict(width=width,height=900))
-            page.goto('http://127.0.0.1:8050/'+name+'.html')
+            page.goto(origin.url+name+'.html')
             check()
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
-            if width in [390,1440]:
+            if width in [390,1440] and engine=='chromium':
                 page.screenshot(path=f'evidence/{name}{width}.jpg',full_page=True)
             assert not errors,errors
 
@@ -181,12 +185,12 @@ with sync_playwright() as pw:
     inspect_lab('embeddings',embeddings)
 
     def database():
-        page.goto('http://127.0.0.1:8050/library.html')
+        page.goto(origin.url+'library.html')
         loc('#title').fill('Space')
         loc('#text').fill('moon')
         loc('#add').click()
         expect(loc('#body')).to_have_text('moon')
-        page.goto('http://127.0.0.1:8050/database.html')
+        page.goto(origin.url+'database.html')
         expect(loc('#build')).to_be_enabled()
         page.evaluate("document.querySelector('#build').click();document.querySelector('#cancel').click()")
         expect(loc('#notice')).to_contain_text('Cancelled')
@@ -200,7 +204,7 @@ with sync_playwright() as pw:
         loc('#query').fill('moon')
         expect(loc('#results')).to_contain_text('1.00000')
         other=page.context.new_page()
-        other.goto('http://127.0.0.1:8050/library.html')
+        other.goto(origin.url+'library.html')
         other.on('dialog',lambda d:d.accept())
         other.locator('#remove').click()
         expect(loc('#storage')).to_contain_text('0 sources')
@@ -260,12 +264,12 @@ with sync_playwright() as pw:
     inspect_lab('evaluation',evaluation)
 
     def research():
-        page.goto('http://127.0.0.1:8050/library.html')
+        page.goto(origin.url+'library.html')
         loc('#title').fill('Rocket')
         loc('#text').fill('moon dust')
         loc('#add').click()
         expect(loc('#body')).to_have_text('moon dust')
-        page.goto('http://127.0.0.1:8050/research.html')
+        page.goto(origin.url+'research.html')
         expect(loc('#notice')).to_contain_text('1 library')
         loc('#choices').locator('..').locator('summary').click()
         loc('#name').fill('Space')
@@ -287,7 +291,7 @@ with sync_playwright() as pw:
         loc('#run').click()
         expect(loc('#results')).to_contain_text('Rocket')
         other=page.context.new_page()
-        other.goto('http://127.0.0.1:8050/library.html')
+        other.goto(origin.url+'library.html')
         other.on('dialog',lambda d:d.accept())
         other.locator('#remove').click()
         expect(loc('#results')).to_be_empty()
@@ -295,3 +299,40 @@ with sync_playwright() as pw:
         other.close()
 
     inspect_lab('research',research)
+
+    def capstone():
+        import subprocess
+        page.goto(origin.url+'library.html')
+        for title,text in [('Dog','indie labrador'),('Space','moon orbit')]:
+            loc('#title').fill(title)
+            loc('#text').fill(text)
+            loc('#add').click()
+            expect(loc('#text')).to_have_value('')
+        page.goto(origin.url+'capstone.html')
+        expect(loc('#choose select')).to_have_count(2)
+        loc('#choose select').first.select_option(index=2)
+        loc('#choose select').last.select_option(index=1)
+        loc('#q').fill('puppy')
+        loc('#k').fill('1')
+        loc('#compare').click()
+        expect(loc('#notice')).to_contain_text('1.0000')
+        expect(loc('#after')).to_contain_text('indie labrador')
+        for name in ['design','preparation','diagnosis','support','python','transfer']:
+            loc('#'+name).fill('Test fixture for '+name)
+        with page.expect_download() as download:
+            loc('#export').click()
+        subprocess.run(['node','reproduce.mjs',download.value.path()],check=True)
+        page.reload()
+        expect(loc('#q')).to_have_value('puppy')
+        loc('#compare').click()
+        expect(loc('#export')).to_be_enabled()
+        other=page.context.new_page()
+        other.on('dialog',lambda d:d.accept())
+        other.goto(origin.url+'library.html')
+        expect(other.locator('#select option')).to_have_count(2)
+        other.locator('#erase').click()
+        expect(loc('#after')).to_be_empty()
+        expect(loc('#q')).to_have_value('')
+        other.close()
+
+    inspect_lab('capstone',capstone)

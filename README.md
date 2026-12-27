@@ -25,3 +25,9 @@ Case 14 · RAG workspace. Optional loopback adapter requires explicit confirmati
 Case 15 · Evaluation. Twelve metric comparisons covered misses and partial rankings. Fixed binary labels and three questions per split illustrate evaluation, not general model quality. Memory counts payload only.
 See INTEGRATION.md for storage, research exports, local inference and the read-only Bley compatibility assessment.
 Case 16 · Personal research. Use a worker for bounded retrieval. Library changes invalidate saved selections and history as well as indexes. Verified history restore, private export and live deletion. See INTEGRATION.md.
+
+## Independent qualification
+
+Open All laboratories → Independent challenge. Label at least one relevant source and one distractor. Compare the keyword baseline with a revision, explain failures and submit original Python for human review. Download a private report. Run `node reproduce.mjs synapse-project.json` from the same release to check the recorded metrics and context. The replay does not execute submitted code.
+
+For the complete review see [final qualification](FINAL_REPORT.md), [progress](PROGRESS.md), [privacy](PRIVACY_SPEC.md) and [integration limits](INTEGRATION.md). Static hosting needs no build command. Use a dedicated HTTPS origin and review which files are served. No public release is configured.

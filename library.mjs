@@ -82,7 +82,7 @@ export function transaction(change){
         try{
           const previous=read.result??[]
           result=check(change?change(previous):previous)
-          if(change){store.delete('vectors');store.delete('research');store.put(result,'notes')}
+          if(change){store.delete('vectors');store.delete('research');store.delete('draft');store.put(result,'notes')}
         }catch(error){reject(error);tx.abort()}
       }
       tx.oncomplete=()=>{db.close();resolve(result)}

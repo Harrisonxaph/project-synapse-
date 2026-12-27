@@ -1,3 +1,4 @@
+from offline import Origin
 from playwright.sync_api import sync_playwright, expect
 import shutil
 import sys
@@ -9,7 +10,8 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
-    page.goto('http://127.0.0.1:8050/')
+    origin=Origin(name)
+    page.goto(origin.url)
     loc = page.locator
     expect(loc('#runtime')).to_contain_text('ready')
     for width in [375,390,430,768,820,1024,1440]:
@@ -19,7 +21,7 @@ with sync_playwright() as pw:
             loc('#next').click()
         expect(loc('.row.active mark')).to_have_text('Indie')
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
-        if width in [390,1440]:
+        if width in [390,1440] and name=='chromium':
             page.evaluate('scrollTo(0,0)')
             page.screenshot(path=f'evidence/{width}.jpg',full_page=True)
         loc('#back').click()
@@ -65,14 +67,18 @@ with sync_playwright() as pw:
     loc('#answer').fill('my transfer attempt')
     loc('#check').click()
     expect(loc('#feedback')).to_contain_text('human review')
+    loc('#area').select_option(index=2)
+    loc('#evidence').fill('Checked unsupported citations')
+    loc('#journal button').click()
+    expect(loc('#counts')).to_contain_text('AI engineering · 1 journal')
     with page.expect_download() as download:
         loc('#export').click()
     page.on('dialog',lambda d:d.accept())
     loc('#clear').click()
     expect(loc('#attempts li')).to_have_count(0)
     loc('#import').set_input_files(download.value.path())
-    expect(loc('#attempts li')).to_have_count(3)
-    page.context.set_offline(True)
+    expect(loc('#attempts li')).to_have_count(4)
+    origin.disconnect(page)
     page.reload()
     expect(loc('#answer')).to_have_value('my transfer attempt')
     loc('#run').click()
