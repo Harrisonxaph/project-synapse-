@@ -12,3 +12,4 @@ Open Normalisation for Case 002. Pin a comparison, change Lower to Casefold and 
 Case 003 uses Ranking. Follow the second note through both robot updates and compare with python3 ranking.py. The score is the occurrence count for one whitespace token.
 
 Case 004 opens Library. Save a note, inspect its ID, then download a library backup. See the import examples for notes.json and run python3 files.py from the same folder as that example. The browser uses IndexedDB independently of Python.
+Case 005 compares chunk boundaries. Select a short library source or the mission log. Set overlap to 1 to recover ion engine.

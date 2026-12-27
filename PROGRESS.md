@@ -11,3 +11,7 @@ Reviewed frequency counts, sorting stability, no-match exclusion, empty inputs, 
 
 ## M4
 Verified pathlib and JSON reference, quoted CSV including embedded newlines, rejection of unsupported or oversized input, and backup ID uniqueness. Chromium passed all seven offline widths for paste, reload, TXT, CSV, JSON, malformed batch rejection, inert script text, deletion and backup recovery. Reviewed rendered layouts, storage boundaries, metadata and beginner explanations. Browser eviction and physical hardware still pending. CSV header validation tightened. Corrected parent-column bookkeeping across the stack.
+
+## M5
+Python regular-expression reference compared 60 combinations of strategies, spans and strides, including non-BMP characters, blanks, CRLF and overlap. Review checked excluded end positions, duplicate coverage and heuristic boundaries. Chunk IDs bind source, version, strategy, parameters and code-point range. Interactive lesson capped at 5,000 characters. No model tokenizer.
+Chromium passed seven offline viewport journeys including invalid strides, recovery, sentence and paragraph counts. Reviewed both rendered layouts.

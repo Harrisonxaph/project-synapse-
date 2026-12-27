@@ -102,3 +102,23 @@ with sync_playwright() as pw:
         loc('#advance').click()
 
     inspect_lab('library',library)
+
+    def chunks():
+        expect(loc('#stats')).to_contain_text('every chunk misses')
+        loc('#overlap').fill('1')
+        expect(loc('#stats')).to_contain_text('Found in 1')
+        loc('#nextChunk').click()
+        expect(loc('#original mark')).to_contain_text('ion engine')
+        loc('#overlap').fill('4')
+        expect(loc('#chunk')).to_be_empty()
+        loc('#reset').click()
+        loc('#unit').select_option('paragraph')
+        loc('#size').fill('1')
+        expect(loc('#stats')).to_contain_text('2 chunks')
+        loc('#unit').select_option('sentence')
+        expect(loc('#stats')).to_contain_text('4 chunks')
+        loc('#reset').click()
+        loc('#overlap').fill('1')
+        loc('#nextChunk').click()
+
+    inspect_lab('chunks',chunks)

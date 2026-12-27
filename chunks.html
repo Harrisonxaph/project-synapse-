@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse · Chunking</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="wrap"><nav><a href="./">← Synapse</a><a href="library.html">Library</a></nav>
+<section><b>CASE 005　 /　 CHUNKING</b><h1>Where should a passage end?</h1>
+<p>Cut a mission log into strips. If the engine name lands on two different strips, a search within each strip can miss it. Start at size 4, then change overlap from 0 to 1. Track the extra words you pay for.</p>
+<small>Browser JavaScript · Unicode code-point offsets · Python slice walkthrough</small>
+<label>Source<select id="source"><option>Mission log</option></select></label>
+<div class="controls"><label>Unit<select id="unit"><option value="word">Whitespace token</option><option value="sentence">Sentence</option><option value="paragraph">Paragraph</option></select></label>
+<label>Size<input id="size" type="number" min="1" max="50" value="4"></label>
+<label>Overlap<input id="overlap" type="number" min="0" value="0"></label>
+<label>Exact phrase<input id="phrase" value="ion engine" maxlength="80"></label>
+<button id="reset">Reset</button></div>
+<p id="stats" role="status"></p></section>
+<div class="grid"><article><h2>Original document</h2><pre id="original"></pre><p id="boundary"></p>
+<p>Amber marks the selected span. A token here is a run of non-space characters, not a model token. Sentences end at . ! ? before whitespace. Abbreviations can fool this rule. Paragraphs split at a blank line. Edge whitespace is left outside each span.</p></article>
+<article><h2>Candidate passages</h2><label>Inspect a chunk<select id="chosen"></select></label><pre id="chunk"></pre><pre id="meta"></pre>
+<button id="prevChunk">Previous chunk</button><button id="nextChunk">Next chunk</button>
+<p>Green means the literal phrase occurs in the selected text. Overlapping hits may repeat the very same evidence.</p></article></div>
+<section><h2>Slice the first six tokens</h2><p>Practice on a fixed list. An index is a position starting at 0. The last position can also be written as -1, counting from the right. Try predicting items[1:3] before stepping through.</p><div id="player"></div>
+<details><summary>From one slice to a loop</summary><pre>def windows(items, size, overlap):
+    step = size - overlap
+    result = []
+    for start in range(0, len(items), step):
+        result.append(items[start:start+size])
+        if start+size >= len(items):
+            break
+    return result</pre>
+<ol><li>Define a function with three inputs. Require 0 ≤ overlap &lt; size.</li><li>Subtract shared units from size. For size 4 with one shared unit, move forward 3. A step of zero would fail.</li><li>Start an empty list to hold the pieces.</li><li>len counts items. range starts at zero and advances by step, stopping before the length. The for loop assigns each start position.</li><li>append adds one slice. The colon separates the included start and excluded stop. Python clips the stop at the end.</li><li>Compare the proposed stop with the length. The symbols &gt;= mean greater than or equal.</li><li>break leaves the loop. Without this test, overlap can create redundant final pieces.</li><li>Return the list after the loop. Moving this inside would stop after one piece.</li></ol></details>
+<p>Try it independently with a football report. Choose a phrase that crosses a boundary, rescue it with overlap and explain the cost. Compare with chunks.py.</p></section></main>
+<script type="module" src="chunks-ui.mjs"></script></body></html>
