@@ -99,6 +99,7 @@ function rebuild(pos=0){
   render()
 }
 function setup(){
+  $("evidence").value=""
   $('query').value=state.query
   $('edit').replaceChildren()
   state.docs.forEach((doc,i)=>{
@@ -134,6 +135,11 @@ function exercise(){
   $('hint').disabled=state.level>=2
   $('feedback').textContent=''
   $('attempts').replaceChildren()
+  $('counts').replaceChildren()
+  for(const option of $('area').options){
+    const count=state.attempts.filter(x=>x.split('\n')[0].includes(' · Self-report · '+option.value+' · ')).length
+    add($('counts'),'p',option.value+' · '+count+' journal entries')
+  }
   state.attempts.forEach(x=>add($('attempts'),'li',x))
 }
 function fresh(){
@@ -182,4 +188,14 @@ $('runtime').textContent='Offline cache unavailable'
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
     .then(()=>$('runtime').textContent='● Offline cache ready').catch(()=>{})
+}
+
+$('journal').onsubmit=e=>{
+  e.preventDefault()
+  const note=$('evidence').value.trim()
+  if(!note)return
+  state.attempts.push(new Date().toISOString()+' · Self-report · '+$('area').value+' · '+$('kind').value+'\n'+note)
+  $('evidence').value=''
+  exercise()
+  save()
 }

@@ -20,5 +20,4 @@ Review and merge in ascending order using merge commits. After each merge, confi
 | 14 | M14 | synapse/m14-rag | synapse/m13-context | #14 | https://github.com/Harrisonxaph/project-synapse-/pull/14 | 8edb06a0eb82a4fd66d2d3cb90f56247b2f083b8 | Implemented | Python, Node, Chromium | Checked loopback fixtures only | WebKit and physical devices pending |
 | 15 | M15 | synapse/m15-evaluation | synapse/m14-rag | #15 | https://github.com/Harrisonxaph/project-synapse-/pull/15 | a292149665004898b123119f800abd60fc558f0f | Implemented | Python, Node, Chromium | Verified metrics independently | WebKit and physical devices pending |
 | 16 | M16 | synapse/m16-personal | synapse/m15-evaluation | #16 | https://github.com/Harrisonxaph/project-synapse-/pull/16 | e5df1c852da52804c0facd18fb1c49c0152324d3 | Implemented | Python, Node, Chromium | Verified offline research and export | WebKit and physical devices pending |
-
-M17 through M17 depend on their verified predecessors.
+| 17 | M17 | synapse/m17-capstone | synapse/m16-personal | — | — | — | Implemented | Integrated tests passed | Reproduced exports | Manual qualification pending |
